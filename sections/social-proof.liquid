@@ -82,7 +82,7 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "What Customers Are Saying"
+      "default": "Loved by 2,000+ Happy Customers"
     },
     {
       "type": "textarea",
@@ -131,7 +131,7 @@
           "type": "textarea",
           "id": "quote",
           "label": "Review text",
-          "default": "[ADD REAL CUSTOMER REVIEW TEXT]"
+          "default": "[REPLACE WITH REAL REVIEW]"
         },
         {
           "type": "text",
@@ -154,6 +154,13 @@
     }
   ],
   "max_blocks": 12,
+  "default": {
+    "blocks": [
+      { "type": "review", "settings": { "rating": 5, "quote": "[REPLACE WITH REAL REVIEW]", "name": "[ADD CUSTOMER NAME]", "detail": "Verified Buyer" } },
+      { "type": "review", "settings": { "rating": 5, "quote": "[REPLACE WITH REAL REVIEW]", "name": "[ADD CUSTOMER NAME]", "detail": "Verified Buyer" } },
+      { "type": "review", "settings": { "rating": 5, "quote": "[REPLACE WITH REAL REVIEW]", "name": "[ADD CUSTOMER NAME]", "detail": "Verified Buyer" } }
+    ]
+  },
   "presets": [
     {
       "name": "Social proof"

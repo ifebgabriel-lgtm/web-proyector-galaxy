@@ -1,0 +1,95 @@
+<section class="section section--problem" id="{{ section.settings.anchor | default: 'problem' }}">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-head center" data-reveal>
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="problem__grid" data-reveal-group>
+      {%- for block in section.blocks -%}
+        <div class="problem-card" data-reveal {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != blank -%}
+            {%- render 'icon', name: block.settings.icon, class: 'problem-card__icon' -%}
+          {%- endif -%}
+          <p class="problem-card__text">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.closing_line != blank -%}
+      <p class="problem__closing" data-reveal>{{ section.settings.closing_line }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Problem",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section ID (for menu links)",
+      "default": "problem"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SOUND FAMILIAR?"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Room Looks the Same Every Single Night."
+    },
+    {
+      "type": "textarea",
+      "id": "closing_line",
+      "label": "Closing line",
+      "default": "There's a better way to end the day."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Pain point",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "close", "label": "X mark" },
+            { "value": "moon", "label": "Moon" },
+            { "value": "bolt", "label": "Bolt" }
+          ],
+          "default": "close"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "[ADD PAIN POINT]"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "default": {
+    "blocks": [
+      { "type": "point", "settings": { "icon": "close", "text": "Plain white walls and the same overhead light, every single night." } },
+      { "type": "point", "settings": { "icon": "close", "text": "Mood lighting that costs hundreds and still needs an electrician." } },
+      { "type": "point", "settings": { "icon": "close", "text": "Scrolling your phone in bed instead of actually winding down." } }
+    ]
+  },
+  "presets": [
+    {
+      "name": "Problem"
+    }
+  ]
+}
+{% endschema %}

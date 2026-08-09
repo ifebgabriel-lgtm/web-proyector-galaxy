@@ -1,10 +1,19 @@
 {
   "sections": {
     "hero": {
-      "type": "hero"
+      "type": "hero",
+      "settings": {
+        "product": "astronaut-starry-sky-projector"
+      }
     },
-    "trust-bar": {
-      "type": "trust-bar"
+    "problem": {
+      "type": "problem",
+      "blocks": {
+        "point-1": { "type": "point", "settings": { "icon": "close", "text": "Plain white walls and the same overhead light, every single night." } },
+        "point-2": { "type": "point", "settings": { "icon": "close", "text": "Mood lighting that costs hundreds and still needs an electrician." } },
+        "point-3": { "type": "point", "settings": { "icon": "close", "text": "Scrolling your phone in bed instead of actually winding down." } }
+      },
+      "block_order": ["point-1", "point-2", "point-3"]
     },
     "featured-product": {
       "type": "featured-product",
@@ -15,38 +24,45 @@
         "guarantee_text": "[ADD RETURN / GUARANTEE POLICY]"
       }
     },
-    "benefits": {
-      "type": "benefits"
+    "feature-showcase": {
+      "type": "feature-showcase",
+      "blocks": {
+        "feature-1": { "type": "feature", "settings": { "icon": "sparkles", "title": "8 Nebula Modes", "text": "Cycle through eight vivid color combinations to match any mood, from deep violet to warm amber." } },
+        "feature-2": { "type": "feature", "settings": { "icon": "bolt", "title": "Full Remote Control", "text": "Adjust brightness, switch modes, and set the timer from across the room." } },
+        "feature-3": { "type": "feature", "settings": { "icon": "rocket", "title": "Two Styles Included", "text": "Choose the style that fits your space — each variant projects the same swirling galaxy effect." } },
+        "feature-4": { "type": "feature", "settings": { "icon": "plug", "title": "Simple USB Power", "text": "Plug into any USB port, power bank, or wall adapter. No batteries, no complicated setup." } }
+      },
+      "block_order": ["feature-1", "feature-2", "feature-3", "feature-4"]
     },
     "lifestyle": {
-      "type": "lifestyle"
-    },
-    "feature-showcase": {
-      "type": "feature-showcase"
+      "type": "lifestyle",
+      "settings": {
+        "product": "astronaut-starry-sky-projector"
+      }
     },
     "social-proof": {
-      "type": "social-proof"
-    },
-    "faq": {
-      "type": "faq"
-    },
-    "shipping-trust": {
-      "type": "shipping-trust"
+      "type": "social-proof",
+      "blocks": {
+        "review-1": { "type": "review", "settings": { "rating": 5, "quote": "[REPLACE WITH REAL REVIEW]", "name": "[ADD CUSTOMER NAME]", "detail": "Verified Buyer" } },
+        "review-2": { "type": "review", "settings": { "rating": 5, "quote": "[REPLACE WITH REAL REVIEW]", "name": "[ADD CUSTOMER NAME]", "detail": "Verified Buyer" } },
+        "review-3": { "type": "review", "settings": { "rating": 5, "quote": "[REPLACE WITH REAL REVIEW]", "name": "[ADD CUSTOMER NAME]", "detail": "Verified Buyer" } }
+      },
+      "block_order": ["review-1", "review-2", "review-3"]
     },
     "final-cta": {
-      "type": "final-cta"
+      "type": "final-cta",
+      "settings": {
+        "product": "astronaut-starry-sky-projector"
+      }
     }
   },
   "order": [
     "hero",
-    "trust-bar",
+    "problem",
     "featured-product",
-    "benefits",
-    "lifestyle",
     "feature-showcase",
+    "lifestyle",
     "social-proof",
-    "faq",
-    "shipping-trust",
     "final-cta"
   ]
 }

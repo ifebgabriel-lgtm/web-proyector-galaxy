@@ -4,7 +4,7 @@
     assign shop_url = section.settings.product.url
   endif
   if shop_url == blank
-    assign shop_url = '/#product'
+    assign shop_url = '/#buy'
   endif
 -%}
 <header class="header" id="SiteHeader">
@@ -18,78 +18,13 @@
           height="{{ settings.logo_width | divided_by: settings.logo.aspect_ratio }}"
         >
       {%- else -%}
-        {%- render 'icon', name: 'logomark', class: 'header__logo-mark' -%}
-        {{ shop.name }}
+        {{ section.settings.wordmark | default: shop.name }}
       {%- endif -%}
     </a>
 
-    <nav class="header__links" aria-label="Primary">
-      {%- if section.settings.menu != blank -%}
-        {%- for link in section.settings.menu.links -%}
-          <a href="{{ link.url }}" class="header__link">{{ link.title }}</a>
-        {%- endfor -%}
-      {%- else -%}
-        <a href="{{ shop_url }}" class="header__link">Shop</a>
-        <a href="/#benefits" class="header__link">About</a>
-        <a href="/#faq" class="header__link">FAQ</a>
-      {%- endif -%}
-    </nav>
-
-    <div class="header__actions">
-      <a href="{{ routes.cart_url }}" class="header__cart" aria-label="{{ 'cart.general.view_cart' | t }}" data-cart-open>
-        {%- render 'icon', name: 'cart' -%}
-        <span class="header__cart-count{% if cart.item_count > 0 %} is-visible{% endif %}" data-cart-count-bubble>{{ cart.item_count }}</span>
-      </a>
-
-      {%- if section.settings.show_shop_button -%}
-        <a href="{{ shop_url }}" class="btn btn--secondary header__shop-btn">{{ section.settings.shop_button_text }}</a>
-      {%- endif -%}
-
-      <button class="header__toggle" id="MobileMenuToggle" aria-label="{{ 'general.accessibility.open_menu' | t }}" aria-expanded="false" aria-controls="MobileMenu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <a href="{{ shop_url }}" class="btn btn--primary header__shop-btn" data-buy-now-link>{{ section.settings.shop_button_text }}</a>
   </div>
 </header>
-
-<div class="mobile-menu" id="MobileMenu">
-  <div class="mobile-menu__overlay" data-menu-close></div>
-  <div class="mobile-menu__panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-    <div class="mobile-menu__head">
-      <a href="{{ routes.root_url }}" class="header__logo" data-menu-close>
-        {%- if settings.logo -%}
-          <img src="{{ settings.logo | image_url: width: 240 }}" alt="{{ shop.name }}" width="{{ settings.logo_width }}" height="{{ settings.logo_width | divided_by: settings.logo.aspect_ratio }}">
-        {%- else -%}
-          {%- render 'icon', name: 'logomark', class: 'header__logo-mark' -%}
-          {{ shop.name }}
-        {%- endif -%}
-      </a>
-      <button class="mobile-menu__close" aria-label="{{ 'general.accessibility.close_menu' | t }}" data-menu-close>
-        {%- render 'icon', name: 'close' -%}
-      </button>
-    </div>
-
-    <nav class="mobile-menu__links" aria-label="Mobile">
-      {%- if section.settings.menu != blank -%}
-        {%- for link in section.settings.menu.links -%}
-          <a href="{{ link.url }}" data-menu-close>{{ link.title }}</a>
-        {%- endfor -%}
-      {%- else -%}
-        <a href="{{ shop_url }}" data-menu-close>Shop</a>
-        <a href="/#benefits" data-menu-close>About</a>
-        <a href="/#faq" data-menu-close>FAQ</a>
-      {%- endif -%}
-    </nav>
-
-    {%- if section.settings.show_shop_button -%}
-      <a href="{{ shop_url }}" class="btn btn--primary btn--block mobile-menu__cta" data-menu-close>{{ section.settings.shop_button_text }}</a>
-    {%- endif -%}
-
-    {%- if section.settings.mobile_footer_text != blank -%}
-      <p class="mobile-menu__foot">{{ section.settings.mobile_footer_text }}</p>
-    {%- endif -%}
-  </div>
-</div>
 
 <script src="{{ 'header.js' | asset_url }}" defer></script>
 
@@ -98,40 +33,28 @@
   "name": "Header",
   "settings": [
     {
-      "type": "link_list",
-      "id": "menu",
-      "label": "Navigation menu (optional)",
-      "info": "Leave unset to use the built-in single-page menu (Shop / About / FAQ). Only pick a Shopify menu here if you specifically want to override it — make sure it doesn't contain catalog/collection links, since this is a single-product store."
+      "type": "text",
+      "id": "wordmark",
+      "label": "Wordmark (used if no logo image is set above)",
+      "default": "NEBULA"
     },
     {
       "type": "product",
       "id": "product",
-      "label": "Product page",
-      "info": "Used to build the 'Shop' link so it always points to your real product page, from any page on the site. Pick the same product you selected in the Featured Product section."
-    },
-    {
-      "type": "checkbox",
-      "id": "show_shop_button",
-      "label": "Show shop button",
-      "default": true
+      "label": "Product",
+      "info": "Used to build the 'Buy Now' link so it always points to your real product, from any page. Pick the same product you selected in the Buy panel section."
     },
     {
       "type": "text",
       "id": "shop_button_text",
-      "label": "Shop button text",
-      "default": "Shop Now"
+      "label": "Button text",
+      "default": "Buy Now"
     },
     {
       "type": "url",
       "id": "shop_button_link",
-      "label": "Shop button link (optional override)",
-      "info": "Leave blank to use the Product page selected above. If neither is set, falls back to the product section on the home page."
-    },
-    {
-      "type": "text",
-      "id": "mobile_footer_text",
-      "label": "Mobile menu footer text",
-      "default": "Free US Shipping · Estimated delivery 7–13 days"
+      "label": "Button link (optional override)",
+      "info": "Leave blank to use the Product selected above. If neither is set, falls back to the buy panel on the home page."
     }
   ]
 }

@@ -40,7 +40,7 @@
       </div>
 
       {%- if section.blocks.size > 0 -%}
-        {%- assign fallback_anchors = '/#product,/#benefits,/#reviews,/#faq' | split: ',' -%}
+        {%- assign fallback_anchors = '/#buy,/#lifestyle,/#reviews' | split: ',' -%}
         <div class="footer__col">
           <p class="footer__col-title">{{ section.settings.links_title }}</p>
           <ul>
@@ -124,10 +124,9 @@
   "max_blocks": 6,
   "default": {
     "blocks": [
-      { "type": "link", "settings": { "title": "Shop Now" } },
-      { "type": "link", "settings": { "title": "Benefits" } },
-      { "type": "link", "settings": { "title": "Reviews" } },
-      { "type": "link", "settings": { "title": "FAQ" } }
+      { "type": "link", "settings": { "title": "Buy Now" } },
+      { "type": "link", "settings": { "title": "Contact" } },
+      { "type": "link", "settings": { "title": "Shipping" } }
     ]
   }
 }

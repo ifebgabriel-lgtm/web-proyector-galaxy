@@ -201,22 +201,22 @@ body::before {
   letter-spacing: var(--ls-wide);
   text-transform: uppercase;
   white-space: nowrap;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   border: 1px solid transparent;
   background: var(--text);
   color: var(--bg);
   transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-base) var(--ease-out),
     border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
 }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(0); }
+.btn:hover { transform: translateY(-2px) scale(1.02); }
+.btn:active { transform: translateY(0) scale(1); }
 
 .btn--primary {
   background: linear-gradient(180deg, var(--accent-light), var(--accent));
   color: var(--on-accent);
   box-shadow: var(--shadow-glow-accent);
 }
-.btn--primary:hover { box-shadow: 0 0 50px rgb(var(--color-accent) / 0.28); }
+.btn--primary:hover { box-shadow: 0 0 55px rgb(var(--color-accent) / 0.4); }
 
 .btn--secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
 .btn--secondary:hover { border-color: var(--accent); background: rgb(var(--color-accent) / 0.06); }
@@ -278,7 +278,7 @@ body::before {
   .announcement-bar__dot { display: none; }
 }
 
-/* ---- Header / Navbar ---- */
+/* ---- Header / Navbar (minimal: wordmark + single Buy Now button) ---- */
 .header {
   position: sticky; top: 0; z-index: var(--z-nav);
   border-bottom: 1px solid transparent; background: transparent;
@@ -294,61 +294,13 @@ body::before {
 .header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-block: 1.35rem; transition: padding var(--dur-base) var(--ease-out); }
 .header.is-scrolled .header__inner { padding-block: 1rem; }
 
-.header__logo { display: inline-flex; align-items: center; gap: 0.6em; font-family: var(--font-display); font-size: var(--fs-md); font-weight: 600; letter-spacing: var(--ls-wide); color: var(--text); }
+.header__logo {
+  display: inline-flex; align-items: center; font-family: var(--font-display); font-size: var(--fs-sm); font-weight: 700;
+  letter-spacing: var(--ls-wider); text-transform: uppercase; color: var(--accent);
+}
 .header__logo img { max-height: 32px; width: auto; }
-.header__logo .icon { width: 26px; height: 26px; }
 
-.header__links { display: flex; align-items: center; gap: var(--space-xl); }
-.header__link { position: relative; font-size: var(--fs-sm); color: var(--text-secondary); padding-block: 0.3em; transition: color var(--dur-fast) var(--ease-out); }
-.header__link::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: var(--accent); transition: right var(--dur-base) var(--ease-out); }
-.header__link:hover { color: var(--text); }
-.header__link:hover::after { right: 0; }
-
-.header__actions { display: flex; align-items: center; gap: var(--space-md); }
-.header__shop-btn { padding: 0.7em 1.5em; }
-
-.header__cart { position: relative; display: inline-flex; color: var(--text-secondary); transition: color var(--dur-fast) var(--ease-out); }
-.header__cart:hover { color: var(--text); }
-.header__cart .icon { width: 20px; height: 20px; }
-.header__cart-count {
-  position: absolute; top: -7px; right: -9px; min-width: 16px; height: 16px; padding-inline: 3px;
-  border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 700;
-  display: none; align-items: center; justify-content: center;
-}
-.header__cart-count.is-visible { display: inline-flex; }
-
-.header__toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; margin: -8px; }
-.header__toggle span { width: 20px; height: 1.5px; background: var(--text); margin-inline: auto; transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
-.header__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-.header__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.header__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-@media (max-width: 860px) {
-  .header__links { display: none; }
-  .header__toggle { display: flex; }
-  .header__shop-btn { display: none; }
-}
-
-/* ---- Mobile menu ---- */
-.mobile-menu { position: fixed; inset: 0; z-index: var(--z-overlay); visibility: hidden; pointer-events: none; }
-.mobile-menu.is-open { visibility: visible; pointer-events: auto; }
-.mobile-menu__overlay { position: absolute; inset: 0; background: rgb(var(--color-bg) / 0.7); backdrop-filter: blur(4px); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
-.mobile-menu.is-open .mobile-menu__overlay { opacity: 1; }
-.mobile-menu__panel {
-  position: absolute; top: 0; right: 0; height: 100%; width: min(86vw, 380px);
-  background: var(--bg-elevated); border-left: 1px solid var(--border);
-  padding: var(--space-lg) var(--space-lg) var(--space-xl);
-  display: flex; flex-direction: column;
-  transform: translateX(100%); transition: transform var(--dur-slow) var(--ease-out);
-  overflow-y: auto;
-}
-.mobile-menu.is-open .mobile-menu__panel { transform: translateX(0); }
-.mobile-menu__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-xl); }
-.mobile-menu__close { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-secondary); }
-.mobile-menu__links { display: flex; flex-direction: column; }
-.mobile-menu__links a { padding-block: var(--space-sm); font-family: var(--font-display); font-size: var(--fs-lg); color: var(--text); border-bottom: 1px solid var(--border-subtle); }
-.mobile-menu__cta { margin-top: var(--space-xl); }
-.mobile-menu__foot { margin-top: auto; padding-top: var(--space-xl); font-size: var(--fs-xs); color: var(--text-tertiary); letter-spacing: var(--ls-wide); }
+.header__shop-btn { padding: 0.7em 1.6em; font-size: var(--fs-xs); }
 
 /* ---- Stars ---- */
 .stars { display: inline-flex; gap: 0.15em; color: var(--accent); }
@@ -467,6 +419,6 @@ body::before {
   :root { --container-max: min(var(--container-max), 1400px); }
 }
 @media (hover: none) and (pointer: coarse) {
-  .btn, .header__cart, .accordion-item__trigger, .footer__social-link { min-height: 44px; }
+  .btn, .accordion-item__trigger, .footer__social-link { min-height: 44px; }
   .btn:hover { transform: none; }
 }

@@ -8,18 +8,32 @@
       </div>
     {%- endif -%}
 
-    <div class="features__grid" data-reveal-group>
-      {%- for block in section.blocks -%}
-        <div class="feature-item" data-reveal {{ block.shopify_attributes }}>
-          {%- if block.settings.image -%}
-            <img class="feature-item__image" src="{{ block.settings.image | image_url: width: 640 }}" alt="{{ block.settings.title | escape }}" width="640" height="400" loading="lazy">
-          {%- elsif block.settings.icon != blank -%}
-            {%- render 'icon', name: block.settings.icon, class: 'feature-item__icon' -%}
-          {%- endif -%}
-          <h3 class="feature-item__title">{{ block.settings.title }}</h3>
-          <p class="feature-item__text">{{ block.settings.text }}</p>
-        </div>
-      {%- endfor -%}
+    <div class="feature-showcase__layout">
+      <div class="feature-showcase__media" data-reveal>
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 1400 }}"
+            alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+            width="{{ section.settings.image.width }}"
+            height="{{ section.settings.image.height }}"
+            loading="lazy"
+          >
+        {%- else -%}
+          <img src="{{ 'feature-hero.png' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="1774" height="887" loading="lazy">
+        {%- endif -%}
+      </div>
+
+      <div class="features__grid features__grid--compact" data-reveal-group>
+        {%- for block in section.blocks -%}
+          <div class="feature-item" data-reveal {{ block.shopify_attributes }}>
+            {%- if block.settings.icon != blank -%}
+              {%- render 'icon', name: block.settings.icon, class: 'feature-item__icon' -%}
+            {%- endif -%}
+            <h3 class="feature-item__title">{{ block.settings.title }}</h3>
+            <p class="feature-item__text">{{ block.settings.text }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
     </div>
   </div>
 </section>
@@ -35,16 +49,22 @@
       "default": "features"
     },
     {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Feature image",
+      "info": "Defaults to the bundled feature image."
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
-      "default": "Features"
+      "default": "WHY YOU'LL LOVE IT"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Built for Atmosphere"
+      "default": "Your Own Galaxy, On Demand"
     },
     {
       "type": "textarea",
@@ -58,15 +78,9 @@
       "name": "Feature",
       "settings": [
         {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Image (optional)",
-          "info": "If set, this replaces the icon below."
-        },
-        {
           "type": "select",
           "id": "icon",
-          "label": "Icon (used if no image)",
+          "label": "Icon",
           "options": [
             { "value": "sparkles", "label": "Sparkles" },
             { "value": "bolt", "label": "Bolt" },
@@ -95,9 +109,10 @@
   "max_blocks": 6,
   "default": {
     "blocks": [
-      { "type": "feature", "settings": { "icon": "sparkles", "title": "[ADD FEATURE NAME]", "text": "[ADD A CONFIRMED PRODUCT FEATURE]" } },
-      { "type": "feature", "settings": { "icon": "bolt", "title": "[ADD FEATURE NAME]", "text": "[ADD A CONFIRMED PRODUCT FEATURE]" } },
-      { "type": "feature", "settings": { "icon": "moon", "title": "[ADD FEATURE NAME]", "text": "[ADD A CONFIRMED PRODUCT FEATURE]" } }
+      { "type": "feature", "settings": { "icon": "sparkles", "title": "8 Nebula Modes", "text": "Cycle through eight vivid color combinations to match any mood, from deep violet to warm amber." } },
+      { "type": "feature", "settings": { "icon": "bolt", "title": "Full Remote Control", "text": "Adjust brightness, switch modes, and set the timer from across the room." } },
+      { "type": "feature", "settings": { "icon": "rocket", "title": "Two Styles Included", "text": "Choose the style that fits your space — each variant projects the same swirling galaxy effect." } },
+      { "type": "feature", "settings": { "icon": "plug", "title": "Simple USB Power", "text": "Plug into any USB port, power bank, or wall adapter. No batteries, no complicated setup." } }
     ]
   },
   "presets": [

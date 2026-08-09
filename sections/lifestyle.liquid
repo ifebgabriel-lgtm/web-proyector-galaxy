@@ -1,4 +1,10 @@
-<section class="section lifestyle" id="{{ section.settings.anchor | default: 'experience' }}">
+{%- liquid
+  assign featured = section.settings.product
+  if featured != blank
+    assign current_variant = featured.selected_or_first_available_variant
+  endif
+-%}
+<section class="section lifestyle" id="{{ section.settings.anchor | default: 'lifestyle' }}">
   <div class="container">
     <div class="lifestyle__frame" data-reveal>
       {%- if section.settings.image -%}
@@ -10,13 +16,21 @@
           loading="lazy"
         >
       {%- else -%}
-        <img src="{{ 'room-scene.svg' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="1600" height="1000" loading="lazy">
+        <img src="{{ 'lifestyle-photo.png' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="1774" height="887" loading="lazy">
       {%- endif -%}
       <div class="lifestyle__scrim" aria-hidden="true"></div>
       <div class="lifestyle__content">
         {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
         <h2 class="section-title">{{ section.settings.heading }}</h2>
         {%- if section.settings.subheading != blank -%}<p class="section-subtitle">{{ section.settings.subheading }}</p>{%- endif -%}
+        {%- if section.settings.button_text != blank -%}
+          <div class="lifestyle__actions">
+            <a href="{{ section.settings.button_link | default: '/#buy' }}" class="btn btn--primary btn--lg">
+              {{ section.settings.button_text }}
+              {%- if current_variant -%} — {{ current_variant.price | money }}{%- endif -%}
+            </a>
+          </div>
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -30,31 +44,49 @@
       "type": "text",
       "id": "anchor",
       "label": "Section ID (for menu links)",
-      "default": "experience"
+      "default": "lifestyle"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Powers the live price shown in the button. Pick the same product as the Buy panel section."
     },
     {
       "type": "image_picker",
       "id": "image",
       "label": "Ambience image",
-      "info": "Replace with a real lifestyle / room photo. Falls back to placeholder art until then."
+      "info": "Defaults to the bundled lifestyle photo."
     },
     {
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
-      "default": "The Experience"
+      "default": "PERFECT FOR ANY SPACE"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Set the Mood, Instantly."
+      "default": "Bedrooms. Game Rooms. Movie Nights."
     },
     {
       "type": "textarea",
       "id": "subheading",
       "label": "Subheading",
-      "default": "[ADD A SHORT, CONFIRMED DESCRIPTION OF THE EXPERIENCE]"
+      "default": "Wherever you want an instant atmosphere upgrade, one press turns the room into a starfield."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Buy Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Defaults to the Buy panel section on this page"
     }
   ],
   "presets": [
