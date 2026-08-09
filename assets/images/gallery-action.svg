@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-hidden="true">
+<style>@media (prefers-reduced-motion:no-preference){.tw{animation:tw 3.4s ease-in-out infinite}}@keyframes tw{0%,100%{opacity:.15}50%{opacity:.95}}</style>
+<defs>
+  <linearGradient id="helmetGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f8f9fb"/>
+    <stop offset="55%" stop-color="#d7dae2"/>
+    <stop offset="100%" stop-color="#9aa1b0"/>
+  </linearGradient>
+  <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#eef0f4"/>
+    <stop offset="100%" stop-color="#aeb4c2"/>
+  </linearGradient>
+  <radialGradient id="visorGrad" cx="35%" cy="30%" r="80%">
+    <stop offset="0%" stop-color="#4a5a8f"/>
+    <stop offset="45%" stop-color="#1a2036"/>
+    <stop offset="100%" stop-color="#05060a"/>
+  </radialGradient>
+  <linearGradient id="visorSheen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f1e2bf" stop-opacity="0.9"/>
+    <stop offset="35%" stop-color="#f1e2bf" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="pedestalGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#d8b876" stop-opacity="0.55"/>
+    <stop offset="100%" stop-color="#d8b876" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#000" stop-opacity="0.55"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="nebulaHalo" cx="50%" cy="42%" r="50%">
+    <stop offset="0%" stop-color="#6e5bd6" stop-opacity="0.4"/>
+    <stop offset="40%" stop-color="#4fc9e0" stop-opacity="0.14"/>
+    <stop offset="75%" stop-color="#4fc9e0" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#4fc9e0" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="22"/>
+  </filter>
+</defs>
+
+<ellipse cx="200" cy="170" rx="170" ry="170" fill="url(#nebulaHalo)" filter="url(#softGlow)"/>
+<path d="M200 210 L60 460" stroke="#d8b876" stroke-width="2" opacity="0.1" stroke-linecap="round"/>
+<path d="M200 210 L130 460" stroke="#d8b876" stroke-width="3" opacity="0.14" stroke-linecap="round"/>
+<path d="M200 210 L200 460" stroke="#d8b876" stroke-width="4" opacity="0.18" stroke-linecap="round"/>
+<path d="M200 210 L270 460" stroke="#d8b876" stroke-width="3" opacity="0.14" stroke-linecap="round"/>
+<path d="M200 210 L340 460" stroke="#d8b876" stroke-width="2" opacity="0.1" stroke-linecap="round"/>
+<circle cx="60" cy="340" r="1.6" fill="#f5f6f8" opacity="0.6" class="tw" style="animation-delay:0s"/>
+<circle cx="110" cy="380" r="1.2" fill="#f5f6f8" opacity="0.5" class="tw" style="animation-delay:0.4s"/>
+<circle cx="300" cy="350" r="1.8" fill="#f5f6f8" opacity="0.7" class="tw" style="animation-delay:0.8s"/>
+<circle cx="340" cy="400" r="1.3" fill="#f5f6f8" opacity="0.5" class="tw" style="animation-delay:1.2s"/>
+<circle cx="200" cy="420" r="1.4" fill="#f5f6f8" opacity="0.6" class="tw" style="animation-delay:0.2s"/>
+<circle cx="150" cy="400" r="1.1" fill="#f5f6f8" opacity="0.4" class="tw" style="animation-delay:1.6s"/>
+<circle cx="250" cy="410" r="1.5" fill="#f5f6f8" opacity="0.55" class="tw" style="animation-delay:0.9s"/>
+<circle cx="40" cy="120" r="1.4" fill="#f5f6f8" opacity="0.5" class="tw" style="animation-delay:0.3s"/>
+<circle cx="360" cy="150" r="1.6" fill="#f5f6f8" opacity="0.6" class="tw" style="animation-delay:0.7s"/>
+
+  <ellipse cx="200" cy="452" rx="120" ry="16" fill="url(#shadowGrad)"/>
+  <ellipse cx="200" cy="446" rx="150" ry="26" fill="url(#pedestalGlow)"/>
+  <rect x="96" y="250" width="34" height="120" rx="10" fill="url(#bodyGrad)" opacity="0.9"/>
+  <rect x="270" y="250" width="34" height="120" rx="10" fill="url(#bodyGrad)" opacity="0.9"/>
+  <path d="M138 246 C138 236 150 228 200 228 C250 228 262 236 262 246 L276 400 C276 416 260 428 200 428 C140 428 124 416 124 400 Z" fill="url(#bodyGrad)"/>
+  <path d="M200 236 L200 424" stroke="#7b8294" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="200" cy="300" r="16" fill="#0c0f16" opacity="0.85"/>
+  <circle cx="200" cy="300" r="16" fill="none" stroke="#d8b876" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="200" cy="300" r="5" fill="#d8b876"/>
+  <circle cx="168" cy="352" r="6" fill="#7b8294" opacity="0.6"/>
+  <circle cx="232" cy="352" r="6" fill="#7b8294" opacity="0.6"/>
+  <ellipse cx="200" cy="238" rx="66" ry="18" fill="#7b8294" opacity="0.55"/>
+  <circle cx="200" cy="150" r="108" fill="url(#helmetGrad)"/>
+  <circle cx="200" cy="150" r="108" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+  <path d="M112 150 C112 96 150 66 200 66 C250 66 288 96 288 150 C288 190 250 206 200 206 C150 206 112 190 112 150 Z" fill="url(#visorGrad)"/>
+  <path d="M120 130 C140 90 168 74 200 74" fill="none" stroke="url(#visorSheen)" stroke-width="14" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="230" cy="110" r="16" fill="#e6cb95" opacity="0.9"/>
+  <circle cx="230" cy="110" r="16" fill="none" stroke="#05060a" stroke-width="2" opacity="0.4"/>
+  <circle cx="165" cy="175" r="2" fill="#f5f6f8"/>
+  <circle cx="180" cy="160" r="1.4" fill="#f5f6f8"/>
+  <circle cx="252" cy="168" r="1.8" fill="#f5f6f8"/>
+  <circle cx="200" cy="185" r="1.4" fill="#f5f6f8"/>
+  <line x1="296" y1="96" x2="316" y2="66" stroke="#9aa1b0" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="318" cy="60" r="7" fill="#d8b876"/>
+  <path d="M96 150 C96 88 142 44 200 44" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+
+
+</svg>

@@ -1,0 +1,110 @@
+/* ==========================================================================
+   AstraLume — Design Tokens
+   Dark, premium, tech-forward palette. Keep the UI restrained; save the
+   nebula gradients for imagery/art, not chrome (buttons, nav, text).
+   ========================================================================== */
+
+:root {
+  /* ---- Core surfaces ---- */
+  --color-void: #030407;          /* deepest background */
+  --color-bg: #06070b;            /* primary page background */
+  --color-bg-elevated: #0a0d14;   /* cards, panels */
+  --color-bg-elevated-2: #0f131c; /* nested panels, inputs */
+  --color-navy-900: #0b1120;
+  --color-navy-800: #131a2c;
+
+  /* ---- Borders ---- */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-border-subtle: rgba(255, 255, 255, 0.05);
+
+  /* ---- Text ---- */
+  --color-text-primary: #f5f6f8;
+  --color-text-secondary: #aab0bf;
+  --color-text-tertiary: #767d97;
+  --color-text-inverse: #05070a;
+
+  /* ---- Accent: warm gold (astronaut visor / premium accent) ---- */
+  --color-gold-200: #f1e2bf;
+  --color-gold-300: #e6cb95;
+  --color-gold-400: #d8b876;
+  --color-gold-500: #c69c56;
+  --color-gold-600: #a87f3f;
+
+  /* ---- Nebula (imagery / illustration only — not UI chrome) ---- */
+  --color-nebula-violet: #6e5bd6;
+  --color-nebula-blue: #3a5fd9;
+  --color-nebula-cyan: #4fc9e0;
+  --color-nebula-rose: #b95a9c;
+
+  /* ---- Semantic ---- */
+  --color-success: #4caf7d;
+  --color-star: #d8b876;
+
+  /* ---- Typography ---- */
+  --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Fluid type scale */
+  --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --fs-sm: clamp(0.8125rem, 0.79rem + 0.15vw, 0.875rem);
+  --fs-base: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  --fs-md: clamp(1.05rem, 1rem + 0.3vw, 1.15rem);
+  --fs-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --fs-xl: clamp(1.5rem, 1.3rem + 1vw, 1.9rem);
+  --fs-2xl: clamp(1.9rem, 1.6rem + 1.5vw, 2.5rem);
+  --fs-3xl: clamp(2.4rem, 1.9rem + 2.2vw, 3.4rem);
+  --fs-4xl: clamp(2.8rem, 2.1rem + 3.5vw, 4.6rem);
+  --fs-5xl: clamp(3.2rem, 2.2rem + 5vw, 6rem);
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.25;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.7;
+
+  --ls-tight: -0.03em;
+  --ls-snug: -0.01em;
+  --ls-wide: 0.08em;
+  --ls-wider: 0.16em;
+
+  /* ---- Spacing scale ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 6.5rem;
+  --space-4xl: 9rem;
+
+  /* ---- Layout ---- */
+  --container-max: 1280px;
+  --container-pad: clamp(1.25rem, 4vw, 4rem);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  /* ---- Shadows (soft, ambient) ---- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --shadow-glow-gold: 0 0 40px rgba(216, 184, 118, 0.15);
+  --shadow-glow-violet: 0 0 60px rgba(110, 91, 214, 0.18);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 600ms;
+  --dur-slower: 1000ms;
+
+  /* ---- Z-index scale ---- */
+  --z-nav: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}

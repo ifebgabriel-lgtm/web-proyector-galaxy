@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Global responsive tweaks that don't belong to a single section
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  :root {
+    --container-pad: 1.25rem;
+  }
+
+  .section-title {
+    font-size: var(--fs-2xl);
+  }
+
+  .btn {
+    padding: 0.9em 1.6em;
+  }
+}
+
+/* Large / ultra-wide screens: cap line-length driven components a bit more */
+@media (min-width: 1600px) {
+  :root {
+    --container-max: 1400px;
+  }
+}
+
+/* Touch devices: remove hover-dependent affordances, enlarge tap targets */
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  .navbar__cart,
+  .accordion-item__trigger,
+  .gallery__nav,
+  .footer__social-link {
+    min-height: 44px;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* Landscape phones: shrink hero min-height so CTA stays reachable */
+@media (max-width: 900px) and (max-height: 480px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-block: var(--space-xl);
+  }
+}
