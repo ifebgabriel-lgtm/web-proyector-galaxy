@@ -18,7 +18,15 @@
     "sale_badge_text": "Save {{ percentage }}%",
     "cart_type": "drawer",
     "cart_show_shipping_note": true,
-    "cart_shipping_note": "Free US shipping on all orders."
+    "cart_shipping_note": "Free US shipping on all orders.",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "product": "astronaut-starry-sky-projector"
+        }
+      }
+    }
   },
   "presets": {}
 }

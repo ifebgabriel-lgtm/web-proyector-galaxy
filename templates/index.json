@@ -9,6 +9,7 @@
     "featured-product": {
       "type": "featured-product",
       "settings": {
+        "product": "astronaut-starry-sky-projector",
         "tagline": "Cinematic galaxy projection, sculpted into an astronaut silhouette.",
         "shipping_text": "Free US shipping · estimated delivery 7–13 days",
         "guarantee_text": "[ADD RETURN / GUARANTEE POLICY]"
