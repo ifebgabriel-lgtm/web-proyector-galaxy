@@ -147,7 +147,7 @@
   // no-JS fallback until this resolves).
   refreshCart();
 
-  window.AstraLumeCart = {
+  window.StorefrontCart = {
     open: openDrawer,
     close: closeDrawer,
     refresh: refreshCart,

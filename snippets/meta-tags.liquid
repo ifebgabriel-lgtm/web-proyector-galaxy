@@ -36,20 +36,20 @@
   <meta property="product:price:amount" content="{{ product.selected_or_first_available_variant.price | money_without_currency | strip_html }}">
   <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
   {%- if product.featured_image -%}
-    <meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">
+    <meta property="og:image" content="{{ product.featured_image | image_url: width: 1200 }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="{{ 1200 | divided_by: product.featured_image.aspect_ratio }}">
   {%- elsif settings.social_share_image -%}
-    <meta property="og:image" content="https:{{ settings.social_share_image | image_url: width: 1200 }}">
+    <meta property="og:image" content="{{ settings.social_share_image | image_url: width: 1200 }}">
   {%- else -%}
-    <meta property="og:image" content="{{ 'og-image.jpg' | asset_url }}">
+    <meta property="og:image" content="https:{{ 'og-image.jpg' | asset_url }}">
   {%- endif -%}
 {%- else -%}
   <meta property="og:type" content="website">
   {%- if settings.social_share_image -%}
-    <meta property="og:image" content="https:{{ settings.social_share_image | image_url: width: 1200 }}">
+    <meta property="og:image" content="{{ settings.social_share_image | image_url: width: 1200 }}">
   {%- else -%}
-    <meta property="og:image" content="{{ 'og-image.jpg' | asset_url }}">
+    <meta property="og:image" content="https:{{ 'og-image.jpg' | asset_url }}">
   {%- endif -%}
 {%- endif -%}
 
@@ -66,7 +66,7 @@
       "@type": "Product",
       "name": {{ product.title | json }},
       "url": {{ canonical_url | json }},
-      {% if product.featured_image %}"image": [{{ product.featured_image | image_url: width: 1200 | prepend: "https:" | json }}],{% endif %}
+      {% if product.featured_image %}"image": [{{ product.featured_image | image_url: width: 1200 | json }}],{% endif %}
       {% if product.vendor != blank %}"brand": { "@type": "Brand", "name": {{ product.vendor | json }} },{% endif %}
       "description": {{ product.description | strip_html | json }},
       "sku": {{ product.selected_or_first_available_variant.sku | json }},

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AstraLume Shopify Theme — global design tokens, reset, base + components
+   Single-product Shopify theme — global design tokens, reset, base + components
    Color triplets (--color-x) are injected inline in layout/theme.liquid from
    Theme Editor settings; use rgb(var(--color-x) / alpha) to consume them.
    ========================================================================== */

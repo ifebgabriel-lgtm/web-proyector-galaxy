@@ -15,9 +15,15 @@
     </a>
 
     <nav class="header__links" aria-label="Primary">
-      {%- for link in section.settings.menu.links -%}
-        <a href="{{ link.url }}" class="header__link">{{ link.title }}</a>
-      {%- endfor -%}
+      {%- if section.settings.menu != blank -%}
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}" class="header__link">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="/#product" class="header__link">Shop</a>
+        <a href="/#benefits" class="header__link">About</a>
+        <a href="/#faq" class="header__link">FAQ</a>
+      {%- endif -%}
     </nav>
 
     <div class="header__actions">
@@ -27,7 +33,7 @@
       </a>
 
       {%- if section.settings.show_shop_button -%}
-        <a href="{{ section.settings.shop_button_link | default: routes.all_products_collection_url }}" class="btn btn--secondary header__shop-btn">{{ section.settings.shop_button_text }}</a>
+        <a href="{{ section.settings.shop_button_link | default: '/#product' }}" class="btn btn--secondary header__shop-btn">{{ section.settings.shop_button_text }}</a>
       {%- endif -%}
 
       <button class="header__toggle" id="MobileMenuToggle" aria-label="{{ 'general.accessibility.open_menu' | t }}" aria-expanded="false" aria-controls="MobileMenu">
@@ -55,13 +61,19 @@
     </div>
 
     <nav class="mobile-menu__links" aria-label="Mobile">
-      {%- for link in section.settings.menu.links -%}
-        <a href="{{ link.url }}" data-menu-close>{{ link.title }}</a>
-      {%- endfor -%}
+      {%- if section.settings.menu != blank -%}
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}" data-menu-close>{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="/#product" data-menu-close>Shop</a>
+        <a href="/#benefits" data-menu-close>About</a>
+        <a href="/#faq" data-menu-close>FAQ</a>
+      {%- endif -%}
     </nav>
 
     {%- if section.settings.show_shop_button -%}
-      <a href="{{ section.settings.shop_button_link | default: routes.all_products_collection_url }}" class="btn btn--primary btn--block mobile-menu__cta" data-menu-close>{{ section.settings.shop_button_text }}</a>
+      <a href="{{ section.settings.shop_button_link | default: '/#product' }}" class="btn btn--primary btn--block mobile-menu__cta" data-menu-close>{{ section.settings.shop_button_text }}</a>
     {%- endif -%}
 
     {%- if section.settings.mobile_footer_text != blank -%}
@@ -79,8 +91,8 @@
     {
       "type": "link_list",
       "id": "menu",
-      "label": "Navigation menu",
-      "default": "main-menu"
+      "label": "Navigation menu (optional)",
+      "info": "Leave unset to use the built-in single-page menu (Shop / About / FAQ). Only pick a Shopify menu here if you specifically want to override it — make sure it doesn't contain catalog/collection links, since this is a single-product store."
     },
     {
       "type": "checkbox",
@@ -98,7 +110,7 @@
       "type": "url",
       "id": "shop_button_link",
       "label": "Shop button link",
-      "info": "Defaults to your main product/collection if left blank"
+      "info": "Defaults to the product section on this page if left blank"
     },
     {
       "type": "text",

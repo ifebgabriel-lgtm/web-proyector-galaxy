@@ -1,9 +1,9 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "AstraLume",
+    "theme_name": "Single Product Premium",
     "theme_version": "1.0.0",
-    "theme_author": "AstraLume",
+    "theme_author": "Custom build",
     "theme_documentation_url": "",
     "theme_support_url": ""
   },
@@ -129,7 +129,7 @@
       },
       {
         "type": "paragraph",
-        "content": "AstraLume ships with self-hosted Inter (body) and Space Grotesk (headings) by default regardless of the font pickers above, for pixel-perfect brand consistency. Change code in theme.liquid to switch to Shopify fonts."
+        "content": "This theme ships with self-hosted Inter (body) and Space Grotesk (headings) by default regardless of the font pickers above, for pixel-perfect visual consistency. Edit theme.liquid to switch to Shopify fonts instead."
       }
     ]
   },

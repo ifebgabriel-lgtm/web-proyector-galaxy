@@ -63,9 +63,9 @@
       addToCart(form)
         .then(function (item) {
           setLoading(form, false);
-          if (window.AstraLumeCart) window.AstraLumeCart.refresh();
-          if (cartType === 'drawer' && window.AstraLumeCart) {
-            window.AstraLumeCart.open();
+          if (window.StorefrontCart) window.StorefrontCart.refresh();
+          if (cartType === 'drawer' && window.StorefrontCart) {
+            window.StorefrontCart.open();
           } else if (cartType === 'page') {
             window.location.href = (window.theme && window.theme.routes.cart_url) || '/cart';
             return;

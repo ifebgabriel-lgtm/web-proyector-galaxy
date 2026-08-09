@@ -39,18 +39,22 @@
         {%- endif -%}
       </div>
 
-      {%- for block in section.blocks -%}
-        {%- if block.type == 'link_list' -%}
-          <div class="footer__col" {{ block.shopify_attributes }}>
-            <p class="footer__col-title">{{ block.settings.title }}</p>
-            <ul>
-              {%- for link in block.settings.menu.links -%}
-                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
-              {%- endfor -%}
-            </ul>
-          </div>
-        {%- endif -%}
-      {%- endfor -%}
+      {%- if section.blocks.size > 0 -%}
+        {%- assign fallback_anchors = '/#product,/#benefits,/#reviews,/#faq' | split: ',' -%}
+        <div class="footer__col">
+          <p class="footer__col-title">{{ section.settings.links_title }}</p>
+          <ul>
+            {%- for block in section.blocks -%}
+              {%- assign link_url = block.settings.url -%}
+              {%- if link_url == blank -%}
+                {%- assign fallback_index = forloop.index0 | modulo: fallback_anchors.size -%}
+                {%- assign link_url = fallback_anchors[fallback_index] -%}
+              {%- endif -%}
+              <li {{ block.shopify_attributes }}><a href="{{ link_url }}">{{ block.settings.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
 
       {%- if shop.policies.privacy_policy or shop.policies.refund_policy or shop.policies.terms_of_service or shop.policies.shipping_policy -%}
         <div class="footer__col">
@@ -87,6 +91,12 @@
     },
     {
       "type": "text",
+      "id": "links_title",
+      "label": "Links column heading",
+      "default": "Shop"
+    },
+    {
+      "type": "text",
       "id": "bottom_text",
       "label": "Bottom bar text",
       "default": "All rights reserved."
@@ -94,27 +104,30 @@
   ],
   "blocks": [
     {
-      "type": "link_list",
-      "name": "Link list",
+      "type": "link",
+      "name": "Link",
       "settings": [
         {
           "type": "text",
           "id": "title",
-          "label": "Heading",
-          "default": "Shop"
+          "label": "Label",
+          "default": "Link"
         },
         {
-          "type": "link_list",
-          "id": "menu",
-          "label": "Menu"
+          "type": "url",
+          "id": "url",
+          "label": "Link goes to"
         }
       ]
     }
   ],
+  "max_blocks": 6,
   "default": {
     "blocks": [
-      { "type": "link_list", "settings": { "title": "Shop" } },
-      { "type": "link_list", "settings": { "title": "Support" } }
+      { "type": "link", "settings": { "title": "Shop Now" } },
+      { "type": "link", "settings": { "title": "Benefits" } },
+      { "type": "link", "settings": { "title": "Reviews" } },
+      { "type": "link", "settings": { "title": "FAQ" } }
     ]
   }
 }
