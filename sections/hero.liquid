@@ -13,10 +13,10 @@
 
       <div class="hero__actions">
         {%- if section.settings.primary_button_text != blank -%}
-          <a href="{{ section.settings.primary_button_link | default: '#' }}" class="btn btn--primary btn--lg">{{ section.settings.primary_button_text }}</a>
+          <a href="{{ section.settings.primary_button_link | default: '/#product' }}" class="btn btn--primary btn--lg">{{ section.settings.primary_button_text }}</a>
         {%- endif -%}
         {%- if section.settings.secondary_button_text != blank -%}
-          <a href="{{ section.settings.secondary_button_link | default: '#' }}" class="btn btn--ghost">{{ section.settings.secondary_button_text }} →</a>
+          <a href="{{ section.settings.secondary_button_link | default: '/#features' }}" class="btn btn--ghost">{{ section.settings.secondary_button_text }} →</a>
         {%- endif -%}
       </div>
 

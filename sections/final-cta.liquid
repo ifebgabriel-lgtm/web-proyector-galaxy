@@ -6,10 +6,10 @@
       {%- if section.settings.subtext != blank -%}<p class="final-cta__text">{{ section.settings.subtext }}</p>{%- endif -%}
       <div class="final-cta__actions">
         {%- if section.settings.button_text != blank -%}
-          <a href="{{ section.settings.button_link | default: '#product' }}" class="btn btn--primary btn--lg">{{ section.settings.button_text }}</a>
+          <a href="{{ section.settings.button_link | default: '/#product' }}" class="btn btn--primary btn--lg">{{ section.settings.button_text }}</a>
         {%- endif -%}
         {%- if section.settings.secondary_button_text != blank -%}
-          <a href="{{ section.settings.secondary_button_link | default: '#faq' }}" class="btn btn--secondary btn--lg">{{ section.settings.secondary_button_text }}</a>
+          <a href="{{ section.settings.secondary_button_link | default: '/#faq' }}" class="btn btn--secondary btn--lg">{{ section.settings.secondary_button_text }}</a>
         {%- endif -%}
       </div>
     </div>

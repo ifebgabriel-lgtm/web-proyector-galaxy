@@ -1,3 +1,12 @@
+{%- liquid
+  assign shop_url = section.settings.shop_button_link
+  if shop_url == blank and section.settings.product != blank
+    assign shop_url = section.settings.product.url
+  endif
+  if shop_url == blank
+    assign shop_url = '/#product'
+  endif
+-%}
 <header class="header" id="SiteHeader">
   <div class="container header__inner">
     <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
@@ -20,7 +29,7 @@
           <a href="{{ link.url }}" class="header__link">{{ link.title }}</a>
         {%- endfor -%}
       {%- else -%}
-        <a href="/#product" class="header__link">Shop</a>
+        <a href="{{ shop_url }}" class="header__link">Shop</a>
         <a href="/#benefits" class="header__link">About</a>
         <a href="/#faq" class="header__link">FAQ</a>
       {%- endif -%}
@@ -33,7 +42,7 @@
       </a>
 
       {%- if section.settings.show_shop_button -%}
-        <a href="{{ section.settings.shop_button_link | default: '/#product' }}" class="btn btn--secondary header__shop-btn">{{ section.settings.shop_button_text }}</a>
+        <a href="{{ shop_url }}" class="btn btn--secondary header__shop-btn">{{ section.settings.shop_button_text }}</a>
       {%- endif -%}
 
       <button class="header__toggle" id="MobileMenuToggle" aria-label="{{ 'general.accessibility.open_menu' | t }}" aria-expanded="false" aria-controls="MobileMenu">
@@ -66,14 +75,14 @@
           <a href="{{ link.url }}" data-menu-close>{{ link.title }}</a>
         {%- endfor -%}
       {%- else -%}
-        <a href="/#product" data-menu-close>Shop</a>
+        <a href="{{ shop_url }}" data-menu-close>Shop</a>
         <a href="/#benefits" data-menu-close>About</a>
         <a href="/#faq" data-menu-close>FAQ</a>
       {%- endif -%}
     </nav>
 
     {%- if section.settings.show_shop_button -%}
-      <a href="{{ section.settings.shop_button_link | default: '/#product' }}" class="btn btn--primary btn--block mobile-menu__cta" data-menu-close>{{ section.settings.shop_button_text }}</a>
+      <a href="{{ shop_url }}" class="btn btn--primary btn--block mobile-menu__cta" data-menu-close>{{ section.settings.shop_button_text }}</a>
     {%- endif -%}
 
     {%- if section.settings.mobile_footer_text != blank -%}
@@ -95,6 +104,12 @@
       "info": "Leave unset to use the built-in single-page menu (Shop / About / FAQ). Only pick a Shopify menu here if you specifically want to override it — make sure it doesn't contain catalog/collection links, since this is a single-product store."
     },
     {
+      "type": "product",
+      "id": "product",
+      "label": "Product page",
+      "info": "Used to build the 'Shop' link so it always points to your real product page, from any page on the site. Pick the same product you selected in the Featured Product section."
+    },
+    {
       "type": "checkbox",
       "id": "show_shop_button",
       "label": "Show shop button",
@@ -109,8 +124,8 @@
     {
       "type": "url",
       "id": "shop_button_link",
-      "label": "Shop button link",
-      "info": "Defaults to the product section on this page if left blank"
+      "label": "Shop button link (optional override)",
+      "info": "Leave blank to use the Product page selected above. If neither is set, falls back to the product section on the home page."
     },
     {
       "type": "text",
