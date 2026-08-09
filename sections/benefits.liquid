@@ -1,0 +1,105 @@
+<section class="section" id="{{ section.settings.anchor | default: 'benefits' }}">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-head center" data-reveal>
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}<p class="section-subtitle">{{ section.settings.subheading }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="benefits__grid" data-reveal-group style="--benefit-count: {{ section.blocks.size }}">
+      {%- for block in section.blocks -%}
+        <div class="benefit-card" data-reveal {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != blank -%}
+            {%- render 'icon', name: block.settings.icon, class: 'benefit-card__icon' -%}
+          {%- endif -%}
+          <h3 class="benefit-card__title">{{ block.settings.title }}</h3>
+          <p class="benefit-card__text">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Benefits",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section ID (for menu links)",
+      "default": "benefits"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Why This Product"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Designed to Change How a Room Feels"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "sparkles", "label": "Sparkles" },
+            { "value": "rocket", "label": "Rocket" },
+            { "value": "bed", "label": "Bed" },
+            { "value": "moon", "label": "Moon" },
+            { "value": "bolt", "label": "Bolt" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "plug", "label": "Plug" }
+          ],
+          "default": "sparkles"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Immersive Galaxy Projection"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "[ADD A CONFIRMED PRODUCT BENEFIT]"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "default": {
+    "blocks": [
+      { "type": "benefit", "settings": { "icon": "sparkles", "title": "Immersive Galaxy Projection", "text": "[ADD A CONFIRMED PRODUCT BENEFIT]" } },
+      { "type": "benefit", "settings": { "icon": "rocket", "title": "Astronaut Design", "text": "[ADD A CONFIRMED PRODUCT BENEFIT]" } },
+      { "type": "benefit", "settings": { "icon": "bed", "title": "Perfect for Bedrooms", "text": "[ADD A CONFIRMED PRODUCT BENEFIT]" } },
+      { "type": "benefit", "settings": { "icon": "moon", "title": "Relaxing Atmosphere", "text": "[ADD A CONFIRMED PRODUCT BENEFIT]" } },
+      { "type": "benefit", "settings": { "icon": "bolt", "title": "Easy to Use", "text": "[ADD A CONFIRMED PRODUCT BENEFIT]" } }
+    ]
+  },
+  "presets": [
+    {
+      "name": "Benefits"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,65 @@
+{%- comment -%}
+  Product image gallery: main viewer + thumbnails (desktop) / dots (mobile).
+  Accepts:
+    product         - required, a Shopify product object
+    target          - required, unique string used to wire this gallery to
+                      its matching buy box (variant image swapping)
+    badge_text      - optional, e.g. "-20%"
+{%- endcomment -%}
+
+{%- assign gallery_images = product.images -%}
+
+<div class="gallery" data-gallery data-gallery-target="{{ target }}">
+  <div class="gallery__main" data-gallery-main>
+    {%- if badge_text != blank -%}
+      <span class="badge badge--accent gallery__badge">{{ badge_text }}</span>
+    {%- endif -%}
+
+    <div class="gallery__track" data-gallery-track>
+      {%- if gallery_images.size > 0 -%}
+        {%- for image in gallery_images -%}
+          <div class="gallery__slide" data-image-id="{{ image.id }}">
+            <img
+              src="{{ image | image_url: width: 1200 }}"
+              alt="{{ image.alt | default: product.title | escape }}"
+              width="{{ image.width }}"
+              height="{{ image.height }}"
+              loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+              {% if forloop.first %}fetchpriority="high"{% endif %}
+            >
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="gallery__slide">
+          {{ 'product-1' | placeholder_svg_tag: 'gallery__placeholder-svg' }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if gallery_images.size > 1 -%}
+      <button type="button" class="gallery__nav gallery__nav--prev" data-gallery-prev aria-label="Previous image">
+        {%- render 'icon', name: 'chevron-left' -%}
+      </button>
+      <button type="button" class="gallery__nav gallery__nav--next" data-gallery-next aria-label="Next image">
+        {%- render 'icon', name: 'chevron-right' -%}
+      </button>
+    {%- endif -%}
+  </div>
+
+  {%- if gallery_images.size > 1 -%}
+    <div class="gallery__dots" data-gallery-dots role="tablist" aria-label="Select image"></div>
+
+    <div class="gallery__thumbs">
+      {%- for image in gallery_images -%}
+        <button
+          type="button"
+          class="gallery__thumb{% if forloop.first %} is-active{% endif %}"
+          data-gallery-thumb
+          aria-label="Show image {{ forloop.index }}"
+        >
+          <img src="{{ image | image_url: width: 160 }}" alt="" width="80" height="80" loading="lazy">
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>

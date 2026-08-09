@@ -1,0 +1,24 @@
+{
+  "current": {
+    "logo_width": 140,
+    "color_background": "#06070b",
+    "color_background_elevated": "#0a0d14",
+    "color_text": "#f5f6f8",
+    "color_text_secondary": "#aab0bf",
+    "color_border": "#242938",
+    "color_accent": "#d8b876",
+    "color_accent_light": "#f1e2bf",
+    "color_on_accent": "#05070a",
+    "color_success": "#4caf7d",
+    "font_heading": "assistant_n4",
+    "font_body": "assistant_n4",
+    "page_width": 1280,
+    "corner_radius": "soft",
+    "show_vendor": false,
+    "sale_badge_text": "Save {{ percentage }}%",
+    "cart_type": "drawer",
+    "cart_show_shipping_note": true,
+    "cart_shipping_note": "Free US shipping on all orders."
+  },
+  "presets": {}
+}

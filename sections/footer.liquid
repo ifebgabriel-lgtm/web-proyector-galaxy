@@ -1,0 +1,121 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__col footer__brand-col">
+        <a href="{{ routes.root_url }}" class="header__logo">
+          {%- if settings.logo -%}
+            <img src="{{ settings.logo | image_url: width: 240 }}" alt="{{ shop.name }}" width="{{ settings.logo_width }}" height="{{ settings.logo_width | divided_by: settings.logo.aspect_ratio }}">
+          {%- else -%}
+            {%- render 'icon', name: 'logomark', class: 'header__logo-mark' -%}
+            {{ shop.name }}
+          {%- endif -%}
+        </a>
+        {%- if section.settings.brand_text != blank -%}
+          <p class="footer__brand-text">{{ section.settings.brand_text }}</p>
+        {%- endif -%}
+
+        {%- assign has_socials = false -%}
+        {%- if settings.social_instagram_url != blank or settings.social_tiktok_url != blank or settings.social_youtube_url != blank or settings.social_facebook_url != blank or settings.social_pinterest_url != blank -%}
+          {%- assign has_socials = true -%}
+        {%- endif -%}
+        {%- if has_socials -%}
+          <div class="footer__socials">
+            {%- if settings.social_instagram_url != blank -%}
+              <a href="{{ settings.social_instagram_url }}" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener">{%- render 'icon', name: 'instagram' -%}</a>
+            {%- endif -%}
+            {%- if settings.social_tiktok_url != blank -%}
+              <a href="{{ settings.social_tiktok_url }}" class="footer__social-link" aria-label="TikTok" target="_blank" rel="noopener">{%- render 'icon', name: 'tiktok' -%}</a>
+            {%- endif -%}
+            {%- if settings.social_youtube_url != blank -%}
+              <a href="{{ settings.social_youtube_url }}" class="footer__social-link" aria-label="YouTube" target="_blank" rel="noopener">{%- render 'icon', name: 'youtube' -%}</a>
+            {%- endif -%}
+            {%- if settings.social_facebook_url != blank -%}
+              <a href="{{ settings.social_facebook_url }}" class="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener">{%- render 'icon', name: 'facebook' -%}</a>
+            {%- endif -%}
+            {%- if settings.social_pinterest_url != blank -%}
+              <a href="{{ settings.social_pinterest_url }}" class="footer__social-link" aria-label="Pinterest" target="_blank" rel="noopener">{%- render 'icon', name: 'pinterest' -%}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'link_list' -%}
+          <div class="footer__col" {{ block.shopify_attributes }}>
+            <p class="footer__col-title">{{ block.settings.title }}</p>
+            <ul>
+              {%- for link in block.settings.menu.links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if shop.policies.privacy_policy or shop.policies.refund_policy or shop.policies.terms_of_service or shop.policies.shipping_policy -%}
+        <div class="footer__col">
+          <p class="footer__col-title">Legal</p>
+          <ul>
+            {%- if shop.policies.shipping_policy -%}<li><a href="{{ shop.policies.shipping_policy.url }}">{{ shop.policies.shipping_policy.title }}</a></li>{%- endif -%}
+            {%- if shop.policies.refund_policy -%}<li><a href="{{ shop.policies.refund_policy.url }}">{{ shop.policies.refund_policy.title }}</a></li>{%- endif -%}
+            {%- if shop.policies.privacy_policy -%}<li><a href="{{ shop.policies.privacy_policy.url }}">{{ shop.policies.privacy_policy.title }}</a></li>{%- endif -%}
+            {%- if shop.policies.terms_of_service -%}<li><a href="{{ shop.policies.terms_of_service.url }}">{{ shop.policies.terms_of_service.title }}</a></li>{%- endif -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.bottom_text }}</span>
+      <span class="footer__payments">
+        {%- render 'icon', name: 'lock' -%}
+        Secure Checkout
+      </span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "brand_text",
+      "label": "Brand description",
+      "default": "[ADD A SHORT BRAND DESCRIPTION]"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text",
+      "label": "Bottom bar text",
+      "default": "All rights reserved."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Link list",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "link_list", "settings": { "title": "Shop" } },
+      { "type": "link_list", "settings": { "title": "Support" } }
+    ]
+  }
+}
+{% endschema %}

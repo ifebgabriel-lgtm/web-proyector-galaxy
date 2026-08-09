@@ -1,0 +1,109 @@
+<section class="section" id="{{ section.settings.anchor | default: 'features' }}">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-head" data-reveal>
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}<p class="section-subtitle">{{ section.settings.subheading }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="features__grid" data-reveal-group>
+      {%- for block in section.blocks -%}
+        <div class="feature-item" data-reveal {{ block.shopify_attributes }}>
+          {%- if block.settings.image -%}
+            <img class="feature-item__image" src="{{ block.settings.image | image_url: width: 640 }}" alt="{{ block.settings.title | escape }}" width="640" height="400" loading="lazy">
+          {%- elsif block.settings.icon != blank -%}
+            {%- render 'icon', name: block.settings.icon, class: 'feature-item__icon' -%}
+          {%- endif -%}
+          <h3 class="feature-item__title">{{ block.settings.title }}</h3>
+          <p class="feature-item__text">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feature showcase",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section ID (for menu links)",
+      "default": "features"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Features"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built for Atmosphere"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (optional)",
+          "info": "If set, this replaces the icon below."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon (used if no image)",
+          "options": [
+            { "value": "sparkles", "label": "Sparkles" },
+            { "value": "bolt", "label": "Bolt" },
+            { "value": "moon", "label": "Moon" },
+            { "value": "rocket", "label": "Rocket" },
+            { "value": "plug", "label": "Plug" },
+            { "value": "shield", "label": "Shield" }
+          ],
+          "default": "sparkles"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "[ADD FEATURE NAME]"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "[ADD A CONFIRMED PRODUCT FEATURE — do not include unverified specs]"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "default": {
+    "blocks": [
+      { "type": "feature", "settings": { "icon": "sparkles", "title": "[ADD FEATURE NAME]", "text": "[ADD A CONFIRMED PRODUCT FEATURE]" } },
+      { "type": "feature", "settings": { "icon": "bolt", "title": "[ADD FEATURE NAME]", "text": "[ADD A CONFIRMED PRODUCT FEATURE]" } },
+      { "type": "feature", "settings": { "icon": "moon", "title": "[ADD FEATURE NAME]", "text": "[ADD A CONFIRMED PRODUCT FEATURE]" } }
+    ]
+  },
+  "presets": [
+    {
+      "name": "Feature showcase"
+    }
+  ]
+}
+{% endschema %}

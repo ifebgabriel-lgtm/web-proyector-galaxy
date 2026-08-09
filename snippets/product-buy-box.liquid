@@ -1,0 +1,138 @@
+{%- comment -%}
+  Product purchase panel: title, price, description, variant picker,
+  quantity, add-to-cart / buy-now, and trust meta rows. Shared by
+  sections/main-product.liquid and sections/featured-product.liquid so the
+  home page "shop now" section and the real PDP stay visually identical.
+
+  Required params:
+    product   - a Shopify product object
+    target    - unique string tying this buy box to its gallery instance
+    section   - the calling section, used to read blocks + settings
+{%- endcomment -%}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign bullet_blocks = section.blocks | where: 'type', 'bullet' -%}
+
+<div class="product__info">
+  {%- if section.settings.show_vendor and product.vendor != blank -%}
+    <p class="product__vendor">{{ product.vendor }}</p>
+  {%- endif -%}
+
+  {%- if section.settings.badge_text != blank -%}
+    <span class="badge badge--accent">{{ section.settings.badge_text }}</span>
+  {%- endif -%}
+
+  <h2 class="product__title">{{ product.title }}</h2>
+
+  {%- if section.settings.tagline != blank -%}
+    <p class="product__tagline">{{ section.settings.tagline }}</p>
+  {%- endif -%}
+
+  <div class="product__price-row">
+    <span class="product__price" data-price-target="{{ target }}">{{ current_variant.price | money }}</span>
+    <span
+      class="product__price--original"
+      data-compare-price-target="{{ target }}"
+      {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+    >{{ current_variant.compare_at_price | money }}</span>
+    {%- if current_variant.compare_at_price > current_variant.price -%}
+      {%- assign discount = current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round -%}
+      <span class="badge">{{ settings.sale_badge_text | replace: '{{ percentage }}', discount }}</span>
+    {%- endif -%}
+  </div>
+
+  {%- if product.description != blank -%}
+    <div class="product__description">{{ product.description }}</div>
+  {%- endif -%}
+
+  {%- if bullet_blocks.size > 0 -%}
+    <ul class="product__bullets">
+      {%- for block in bullet_blocks -%}
+        <li {{ block.shopify_attributes }}>
+          {%- render 'icon', name: 'check' -%}
+          {{ block.settings.text }}
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <form data-product-form class="product__purchase" data-purchase-box action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="id" value="{{ current_variant.id }}">
+      <input type="hidden" name="return_to" value="back">
+
+      {%- unless product.has_only_default_variant -%}
+        <div class="product__variants" data-variant-picker data-target="{{ target }}" data-product-id="{{ product.id }}">
+          <script type="application/json" data-variant-json>{{ product.variants | json }}</script>
+
+          {%- for option in product.options_with_values -%}
+            <div class="variant-option" data-option-index="{{ forloop.index0 }}" data-option-name="{{ option.name }}">
+              <p class="variant-option__label">
+                {{ option.name }}
+                <span class="variant-option__current" data-selected-value>{{ option.selected_value }}</span>
+              </p>
+              <div class="variant-option__values">
+                {%- for value in option.values -%}
+                  {%- assign option_input_name = 'option-' | append: forloop.parentloop.index0 -%}
+                  <label class="variant-pill">
+                    <input
+                      type="radio"
+                      name="{{ option_input_name }}"
+                      value="{{ value | escape }}"
+                      {% if option.selected_value == value %}checked{% endif %}
+                    >
+                    <span>{{ value }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endunless -%}
+
+      <p class="product__row-label">{{ 'products.product.quantity.label' | t }}</p>
+      <div class="product__qty-row">
+        <div class="quantity-selector">
+          <button type="button" data-qty-decrease aria-label="{{ 'products.product.quantity.decrease' | t }}">&minus;</button>
+          <input type="number" name="quantity" value="1" min="1" data-qty-input inputmode="numeric" aria-label="{{ 'products.product.quantity.label' | t }}">
+          <button type="button" data-qty-increase aria-label="{{ 'products.product.quantity.increase' | t }}">&plus;</button>
+        </div>
+
+        <span
+          class="product__stock {% if current_variant.available %}product__stock--in{% else %}product__stock--out{% endif %}"
+          data-stock-target="{{ target }}"
+          data-in-stock-text="{{ section.settings.in_stock_text | default: 'In Stock' }}"
+          data-out-stock-text="{{ 'products.product.sold_out' | t }}"
+        >
+          <span class="product__stock-dot" aria-hidden="true"></span>
+          <span data-stock-label>{% if current_variant.available %}{{ section.settings.in_stock_text | default: 'In Stock' }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+        </span>
+      </div>
+
+      <div class="product__cta-row">
+        <button
+          type="button"
+          data-buy-now
+          class="btn btn--primary btn--lg"
+          {% unless current_variant.available %}disabled{% endunless %}
+        >{{ 'products.product.buy_now' | t }}</button>
+        <button
+          type="submit"
+          data-add-to-cart
+          class="btn btn--secondary btn--lg"
+          data-default-text="{{ 'products.product.add_to_cart' | t }}"
+          data-unavailable-text="{{ 'products.product.sold_out' | t }}"
+          {% unless current_variant.available %}disabled{% endunless %}
+        >{% if current_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</button>
+      </div>
+
+      <div class="product__meta">
+        {%- if section.settings.shipping_text != blank -%}
+          <span class="product__meta-item">{%- render 'icon', name: 'truck' -%}{{ section.settings.shipping_text }}</span>
+        {%- endif -%}
+        {%- if section.settings.guarantee_text != blank -%}
+          <span class="product__meta-item">{%- render 'icon', name: 'shield' -%}{{ section.settings.guarantee_text }}</span>
+        {%- endif -%}
+        <span class="product__meta-item">{%- render 'icon', name: 'lock' -%}Secure checkout</span>
+      </div>
+    </form>
+</div>

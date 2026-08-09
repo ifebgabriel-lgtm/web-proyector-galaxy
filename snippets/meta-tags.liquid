@@ -1,0 +1,82 @@
+{%- comment -%}
+  Renders SEO meta tags, Open Graph, Twitter Card and canonical URL.
+  Uses Shopify's computed page_title / page_description where available,
+  falling back to shop-level info. No invented content.
+{%- endcomment -%}
+
+<title>
+  {{- page_title -}}
+  {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+  {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+</title>
+
+{%- if page_description -%}
+  <meta name="description" content="{{ page_description | escape }}">
+{%- endif -%}
+
+<link rel="canonical" href="{{ canonical_url }}">
+
+{%- if settings.favicon -%}
+  <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+{%- else -%}
+  <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+{%- endif -%}
+<link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
+
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+{%- if page_description -%}
+  <meta property="og:description" content="{{ page_description | escape }}">
+{%- endif -%}
+
+{%- if template contains 'product' and product -%}
+  <meta property="og:type" content="product">
+  <meta property="product:price:amount" content="{{ product.selected_or_first_available_variant.price | money_without_currency | strip_html }}">
+  <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
+  {%- if product.featured_image -%}
+    <meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="{{ 1200 | divided_by: product.featured_image.aspect_ratio }}">
+  {%- elsif settings.social_share_image -%}
+    <meta property="og:image" content="https:{{ settings.social_share_image | image_url: width: 1200 }}">
+  {%- else -%}
+    <meta property="og:image" content="{{ 'og-image.jpg' | asset_url }}">
+  {%- endif -%}
+{%- else -%}
+  <meta property="og:type" content="website">
+  {%- if settings.social_share_image -%}
+    <meta property="og:image" content="https:{{ settings.social_share_image | image_url: width: 1200 }}">
+  {%- else -%}
+    <meta property="og:image" content="{{ 'og-image.jpg' | asset_url }}">
+  {%- endif -%}
+{%- endif -%}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+{%- if page_description -%}
+  <meta name="twitter:description" content="{{ page_description | escape }}">
+{%- endif -%}
+
+{%- if template contains 'product' and product -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": {{ product.title | json }},
+      "url": {{ canonical_url | json }},
+      {% if product.featured_image %}"image": [{{ product.featured_image | image_url: width: 1200 | prepend: "https:" | json }}],{% endif %}
+      {% if product.vendor != blank %}"brand": { "@type": "Brand", "name": {{ product.vendor | json }} },{% endif %}
+      "description": {{ product.description | strip_html | json }},
+      "sku": {{ product.selected_or_first_available_variant.sku | json }},
+      "offers": {
+        "@type": "Offer",
+        "url": {{ canonical_url | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "price": {{ product.selected_or_first_available_variant.price | money_without_currency | strip_html | json }},
+        "availability": "https://schema.org/{% if product.selected_or_first_available_variant.available %}InStock{% else %}OutOfStock{% endif %}"
+      }
+    }
+  </script>
+{%- endif -%}

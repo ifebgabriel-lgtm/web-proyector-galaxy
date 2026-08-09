@@ -1,0 +1,64 @@
+{%- comment -%}
+  Slide-out cart drawer. Initial state is server-rendered from `cart` so it
+  works before JS loads; assets/cart.js re-renders the body via /cart.js
+  after any add/change/remove so it always reflects live state.
+{%- endcomment -%}
+<div class="cart-drawer" id="CartDrawer" aria-hidden="true">
+  <div class="cart-drawer__overlay" data-cart-close></div>
+  <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'cart.general.title' | t }}">
+    <div class="cart-drawer__head">
+      <h2 class="cart-drawer__title">{{ 'cart.general.title' | t }}</h2>
+      <button type="button" class="cart-drawer__close" data-cart-close aria-label="{{ 'cart.general.close' | t }}">
+        {%- render 'icon', name: 'close' -%}
+      </button>
+    </div>
+
+    <div class="cart-drawer__body" data-cart-items>
+      {%- if cart.item_count == 0 -%}
+        <div class="cart-drawer__empty">
+          {%- render 'icon', name: 'cart', class: 'icon' -%}
+          <p>{{ 'cart.general.empty' | t }}</p>
+          <a href="{{ routes.root_url }}" class="btn btn--secondary" data-cart-close>{{ 'cart.general.empty_link' | t }}</a>
+        </div>
+      {%- else -%}
+        {%- for item in cart.items -%}
+          <div class="cart-line" data-line-key="{{ item.key }}">
+            <div class="cart-line__image">
+              {%- if item.image -%}
+                <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="76" height="76" loading="lazy">
+              {%- endif -%}
+            </div>
+            <div class="cart-line__main">
+              <div class="cart-line__title">{{ item.product.title }}</div>
+              {%- unless item.variant.title == 'Default Title' -%}
+                <div class="cart-line__variant">{{ item.variant.title }}</div>
+              {%- endunless -%}
+              <div class="cart-line__price">{{ item.final_price | money }}</div>
+              <div class="cart-line__qty-row">
+                <div class="quantity-selector quantity-selector--sm">
+                  <button type="button" data-qty-decrease aria-label="{{ 'products.product.quantity.decrease' | t }}">&minus;</button>
+                  <input type="number" min="0" value="{{ item.quantity }}" data-qty-input aria-label="{{ 'products.product.quantity.label' | t }}">
+                  <button type="button" data-qty-increase aria-label="{{ 'products.product.quantity.increase' | t }}">&plus;</button>
+                </div>
+                <button type="button" class="cart-line__remove" data-line-remove>{{ 'cart.general.remove' | t }}</button>
+              </div>
+            </div>
+            <div class="cart-line__total">{{ item.final_line_price | money }}</div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div class="cart-drawer__foot" data-cart-footer {% if cart.item_count == 0 %}hidden{% endif %}>
+      {%- if settings.cart_show_shipping_note and settings.cart_shipping_note != blank -%}
+        <p class="cart-drawer__note">{{ settings.cart_shipping_note }}</p>
+      {%- endif -%}
+      <div class="cart-drawer__subtotal-row">
+        <span>{{ 'cart.general.subtotal' | t }}</span>
+        <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+      </div>
+      <p class="cart-drawer__note">{{ 'cart.general.shipping_at_checkout' | t }}</p>
+      <a href="/checkout" class="btn btn--primary btn--block">{{ 'cart.general.checkout' | t }}</a>
+    </div>
+  </div>
+</div>

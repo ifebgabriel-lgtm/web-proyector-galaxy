@@ -1,0 +1,111 @@
+<header class="header" id="SiteHeader">
+  <div class="container header__inner">
+    <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
+      {%- if settings.logo -%}
+        <img
+          src="{{ settings.logo | image_url: width: 300 }}"
+          alt="{{ shop.name }}"
+          width="{{ settings.logo_width }}"
+          height="{{ settings.logo_width | divided_by: settings.logo.aspect_ratio }}"
+        >
+      {%- else -%}
+        {%- render 'icon', name: 'logomark', class: 'header__logo-mark' -%}
+        {{ shop.name }}
+      {%- endif -%}
+    </a>
+
+    <nav class="header__links" aria-label="Primary">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}" class="header__link">{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="header__actions">
+      <a href="{{ routes.cart_url }}" class="header__cart" aria-label="{{ 'cart.general.view_cart' | t }}" data-cart-open>
+        {%- render 'icon', name: 'cart' -%}
+        <span class="header__cart-count{% if cart.item_count > 0 %} is-visible{% endif %}" data-cart-count-bubble>{{ cart.item_count }}</span>
+      </a>
+
+      {%- if section.settings.show_shop_button -%}
+        <a href="{{ section.settings.shop_button_link | default: routes.all_products_collection_url }}" class="btn btn--secondary header__shop-btn">{{ section.settings.shop_button_text }}</a>
+      {%- endif -%}
+
+      <button class="header__toggle" id="MobileMenuToggle" aria-label="{{ 'general.accessibility.open_menu' | t }}" aria-expanded="false" aria-controls="MobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="MobileMenu">
+  <div class="mobile-menu__overlay" data-menu-close></div>
+  <div class="mobile-menu__panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-menu__head">
+      <a href="{{ routes.root_url }}" class="header__logo" data-menu-close>
+        {%- if settings.logo -%}
+          <img src="{{ settings.logo | image_url: width: 240 }}" alt="{{ shop.name }}" width="{{ settings.logo_width }}" height="{{ settings.logo_width | divided_by: settings.logo.aspect_ratio }}">
+        {%- else -%}
+          {%- render 'icon', name: 'logomark', class: 'header__logo-mark' -%}
+          {{ shop.name }}
+        {%- endif -%}
+      </a>
+      <button class="mobile-menu__close" aria-label="{{ 'general.accessibility.close_menu' | t }}" data-menu-close>
+        {%- render 'icon', name: 'close' -%}
+      </button>
+    </div>
+
+    <nav class="mobile-menu__links" aria-label="Mobile">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}" data-menu-close>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+
+    {%- if section.settings.show_shop_button -%}
+      <a href="{{ section.settings.shop_button_link | default: routes.all_products_collection_url }}" class="btn btn--primary btn--block mobile-menu__cta" data-menu-close>{{ section.settings.shop_button_text }}</a>
+    {%- endif -%}
+
+    {%- if section.settings.mobile_footer_text != blank -%}
+      <p class="mobile-menu__foot">{{ section.settings.mobile_footer_text }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+<script src="{{ 'header.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shop_button",
+      "label": "Show shop button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shop_button_text",
+      "label": "Shop button text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "shop_button_link",
+      "label": "Shop button link",
+      "info": "Defaults to your main product/collection if left blank"
+    },
+    {
+      "type": "text",
+      "id": "mobile_footer_text",
+      "label": "Mobile menu footer text",
+      "default": "Free US Shipping · Estimated delivery 7–13 days"
+    }
+  ]
+}
+{% endschema %}

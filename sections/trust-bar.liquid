@@ -1,0 +1,71 @@
+<section class="section" style="padding-block: var(--space-lg);">
+  <div class="container">
+    <div class="trust-bar__grid" data-reveal-group>
+      {%- for block in section.blocks -%}
+        <div class="trust-bar__item" data-reveal {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != blank -%}
+            {%- render 'icon', name: block.settings.icon -%}
+          {%- endif -%}
+          <div>
+            <p class="trust-bar__item-title">{{ block.settings.title }}</p>
+            {%- if block.settings.text != blank -%}<p class="trust-bar__item-text">{{ block.settings.text }}</p>{%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust bar",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "refresh", "label": "Refresh" },
+            { "value": "lock", "label": "Lock" },
+            { "value": "check", "label": "Check" }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free US Shipping"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Subtext",
+          "default": "Estimated delivery 7–13 days"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "default": {
+    "blocks": [
+      { "type": "item", "settings": { "icon": "truck", "title": "Free US Shipping", "text": "Estimated delivery 7–13 days" } },
+      { "type": "item", "settings": { "icon": "lock", "title": "Secure Checkout", "text": "Encrypted, Shopify-powered" } },
+      { "type": "item", "settings": { "icon": "refresh", "title": "[ADD RETURN POLICY]", "text": "[ADD RETURN WINDOW]" } },
+      { "type": "item", "settings": { "icon": "shield", "title": "[ADD SUPPORT PROMISE]", "text": "[ADD CONTACT DETAILS]" } }
+    ]
+  },
+  "presets": [
+    {
+      "name": "Trust bar"
+    }
+  ]
+}
+{% endschema %}

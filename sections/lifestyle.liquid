@@ -1,0 +1,66 @@
+<section class="section lifestyle" id="{{ section.settings.anchor | default: 'experience' }}">
+  <div class="container">
+    <div class="lifestyle__frame" data-reveal>
+      {%- if section.settings.image -%}
+        <img
+          src="{{ section.settings.image | image_url: width: 1600 }}"
+          alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.height }}"
+          loading="lazy"
+        >
+      {%- else -%}
+        <img src="{{ 'room-scene.svg' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="1600" height="1000" loading="lazy">
+      {%- endif -%}
+      <div class="lifestyle__scrim" aria-hidden="true"></div>
+      <div class="lifestyle__content">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}<p class="section-subtitle">{{ section.settings.subheading }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lifestyle",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section ID (for menu links)",
+      "default": "experience"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Ambience image",
+      "info": "Replace with a real lifestyle / room photo. Falls back to placeholder art until then."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Experience"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Set the Mood, Instantly."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "[ADD A SHORT, CONFIRMED DESCRIPTION OF THE EXPERIENCE]"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lifestyle"
+    }
+  ]
+}
+{% endschema %}

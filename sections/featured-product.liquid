@@ -1,0 +1,90 @@
+{%- assign featured_product = section.settings.product -%}
+
+<section class="section" id="product" data-section-type="featured-product">
+  <div class="container">
+    {%- if featured_product != blank -%}
+      <div class="product__layout">
+        {%- render 'product-media-gallery', product: featured_product, target: section.id, badge_text: section.settings.badge_text -%}
+        {%- render 'product-buy-box', product: featured_product, target: section.id, section: section -%}
+      </div>
+    {%- else -%}
+      <div class="social-proof__empty">
+        <p>No product selected yet. Open <strong>Theme Editor → this section → Product</strong> and choose your ORBIT projector product to feature it here.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if featured_product != blank -%}
+  <script src="{{ 'product-gallery.js' | asset_url }}" defer></script>
+  <script src="{{ 'variant-picker.js' | asset_url }}" defer></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Featured product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Gallery badge text",
+      "info": "Leave blank to hide. Example: -20%"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "[ADD A SHORT PRODUCT TAGLINE]"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "in_stock_text",
+      "label": "In-stock label",
+      "default": "In Stock"
+    },
+    {
+      "type": "text",
+      "id": "shipping_text",
+      "label": "Shipping meta line",
+      "default": "[ADD SHIPPING PROMISE, e.g. Free US shipping · 7–13 days]"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_text",
+      "label": "Guarantee meta line",
+      "default": "[ADD RETURN / GUARANTEE POLICY]"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bullet",
+      "name": "Highlight bullet",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "[ADD A CONFIRMED PRODUCT HIGHLIGHT]"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured product"
+    }
+  ]
+}
+{% endschema %}

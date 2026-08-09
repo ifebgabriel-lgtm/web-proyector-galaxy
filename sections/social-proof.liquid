@@ -1,0 +1,163 @@
+{%- comment -%}
+  Reviews are intentionally NOT pre-filled with fake content. Add real
+  reviews as blocks in the Theme Editor, or swap this section for a
+  reviews app (Judge.me, Loox, Shopify Product Reviews, etc.) later.
+{%- endcomment -%}
+<section class="section" id="{{ section.settings.anchor | default: 'reviews' }}">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}<p class="section-subtitle">{{ section.settings.subheading }}</p>{%- endif -%}
+    </div>
+
+    {%- if section.settings.average_rating > 0 and section.settings.review_count > 0 -%}
+      <div class="social-proof__summary">
+        <span class="social-proof__score">{{ section.settings.average_rating }}</span>
+        <div class="social-proof__score-meta">
+          <div class="stars stars--lg" aria-hidden="true">
+            {%- assign full_stars = section.settings.average_rating | round -%}
+            {%- for i in (1..5) -%}
+              {%- if i <= full_stars -%}{%- render 'icon', name: 'star' -%}{%- else -%}{%- render 'icon', name: 'star-outline' -%}{%- endif -%}
+            {%- endfor -%}
+          </div>
+          <span>Based on {{ section.settings.review_count }} review{% if section.settings.review_count != 1 %}s{% endif %}</span>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="reviews__grid" data-reveal-group>
+        {%- for block in section.blocks -%}
+          <article class="review-card" data-reveal {{ block.shopify_attributes }}>
+            {%- if block.settings.rating > 0 -%}
+              <div class="stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+                {%- for i in (1..5) -%}
+                  {%- if i <= block.settings.rating -%}{%- render 'icon', name: 'star' -%}{%- else -%}{%- render 'icon', name: 'star-outline' -%}{%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+            <p class="review-card__quote">&ldquo;{{ block.settings.quote }}&rdquo;</p>
+            <div class="review-card__footer">
+              <span class="review-card__avatar" aria-hidden="true">
+                {%- if block.settings.avatar -%}
+                  <img src="{{ block.settings.avatar | image_url: width: 68 }}" alt="" width="34" height="34" loading="lazy">
+                {%- else -%}
+                  {{ block.settings.name | slice: 0, 1 }}
+                {%- endif -%}
+              </span>
+              <div>
+                <div class="review-card__name">{{ block.settings.name }}</div>
+                {%- if block.settings.detail != blank -%}<div class="review-card__verified">{{ block.settings.detail }}</div>{%- endif -%}
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="social-proof__empty">
+        <p>No reviews yet. Add real customer reviews as blocks in <strong>Theme Editor → this section</strong>, or connect a reviews app.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social proof",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section ID (for menu links)",
+      "default": "reviews"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Customer Reviews"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Customers Are Saying"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "header",
+      "content": "Rating summary (optional)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Only fill these in once you have real, verifiable ratings. Leave at 0 to hide."
+    },
+    {
+      "type": "range",
+      "id": "average_rating",
+      "label": "Average rating",
+      "min": 0,
+      "max": 5,
+      "step": 0.1,
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "review_count",
+      "label": "Number of reviews",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review text",
+          "default": "[ADD REAL CUSTOMER REVIEW TEXT]"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer name",
+          "default": "[ADD CUSTOMER NAME]"
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "Detail label",
+          "default": "Verified Buyer"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Avatar (optional)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Social proof"
+    }
+  ]
+}
+{% endschema %}

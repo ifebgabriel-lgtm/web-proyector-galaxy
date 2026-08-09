@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "main-product": {
+      "type": "main-product",
+      "settings": {
+        "tagline": "Cinematic galaxy projection, sculpted into an astronaut silhouette.",
+        "shipping_text": "Free US shipping · estimated delivery 7–13 days",
+        "guarantee_text": "[ADD RETURN / GUARANTEE POLICY]"
+      }
+    },
+    "trust-bar": {
+      "type": "trust-bar"
+    },
+    "benefits": {
+      "type": "benefits"
+    },
+    "lifestyle": {
+      "type": "lifestyle"
+    },
+    "feature-showcase": {
+      "type": "feature-showcase"
+    },
+    "social-proof": {
+      "type": "social-proof"
+    },
+    "faq": {
+      "type": "faq"
+    },
+    "shipping-trust": {
+      "type": "shipping-trust"
+    },
+    "final-cta": {
+      "type": "final-cta"
+    }
+  },
+  "order": [
+    "main-product",
+    "trust-bar",
+    "benefits",
+    "lifestyle",
+    "feature-showcase",
+    "social-proof",
+    "faq",
+    "shipping-trust",
+    "final-cta"
+  ]
+}

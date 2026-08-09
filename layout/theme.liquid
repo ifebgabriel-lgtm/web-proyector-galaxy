@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" data-theme="astralume">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="{{ settings.color_background }}">
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+  {%- render 'meta-tags' -%}
+
+  <link rel="preload" href="{{ 'inter-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'spacegrotesk-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+
+  {{ 'fonts.css' | asset_url | stylesheet_tag }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {{ 'sections.css' | asset_url | stylesheet_tag }}
+
+  {%- liquid
+    assign c_bg = settings.color_background
+    assign c_bg_elevated = settings.color_background_elevated
+    assign c_text = settings.color_text
+    assign c_text_secondary = settings.color_text_secondary
+    assign c_border = settings.color_border
+    assign c_accent = settings.color_accent
+    assign c_accent_light = settings.color_accent_light
+    assign c_on_accent = settings.color_on_accent
+    assign c_success = settings.color_success
+  -%}
+  {%- style -%}
+    :root {
+      --color-bg: {{ c_bg | color_extract: 'red' }}, {{ c_bg | color_extract: 'green' }}, {{ c_bg | color_extract: 'blue' }};
+      --color-bg-elevated: {{ c_bg_elevated | color_extract: 'red' }}, {{ c_bg_elevated | color_extract: 'green' }}, {{ c_bg_elevated | color_extract: 'blue' }};
+      --color-text: {{ c_text | color_extract: 'red' }}, {{ c_text | color_extract: 'green' }}, {{ c_text | color_extract: 'blue' }};
+      --color-text-secondary: {{ c_text_secondary | color_extract: 'red' }}, {{ c_text_secondary | color_extract: 'green' }}, {{ c_text_secondary | color_extract: 'blue' }};
+      --color-border: {{ c_border | color_extract: 'red' }}, {{ c_border | color_extract: 'green' }}, {{ c_border | color_extract: 'blue' }};
+      --color-accent: {{ c_accent | color_extract: 'red' }}, {{ c_accent | color_extract: 'green' }}, {{ c_accent | color_extract: 'blue' }};
+      --color-accent-light: {{ c_accent_light | color_extract: 'red' }}, {{ c_accent_light | color_extract: 'green' }}, {{ c_accent_light | color_extract: 'blue' }};
+      --color-on-accent: {{ c_on_accent | color_extract: 'red' }}, {{ c_on_accent | color_extract: 'green' }}, {{ c_on_accent | color_extract: 'blue' }};
+      --color-success: {{ c_success | color_extract: 'red' }}, {{ c_success | color_extract: 'green' }}, {{ c_success | color_extract: 'blue' }};
+      --container-max: {{ settings.page_width }}px;
+      {%- case settings.corner_radius -%}
+        {%- when 'sharp' -%}
+          --radius-sm: 0px; --radius-md: 0px; --radius-lg: 0px;
+        {%- when 'round' -%}
+          --radius-sm: 8px; --radius-md: 14px; --radius-lg: 22px;
+        {%- else -%}
+          --radius-sm: 4px; --radius-md: 8px; --radius-lg: 14px;
+      {%- endcase -%}
+    }
+  {%- endstyle -%}
+
+  {{ content_for_header }}
+</head>
+
+<body class="template-{{ request.page_type | handleize }}" data-cart-type="{{ settings.cart_type }}">
+  <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+  {%- section 'announcement-bar' -%}
+  {%- section 'header' -%}
+
+  <main id="MainContent" class="main-content">
+    {{ content_for_layout }}
+  </main>
+
+  {%- section 'footer' -%}
+
+  {%- render 'cart-drawer' -%}
+
+  <div class="toast" id="Toast" role="status" aria-live="polite">
+    <span class="toast__icon" aria-hidden="true">{% render 'icon', name: 'check' %}</span>
+    <span id="ToastMessage"></span>
+  </div>
+
+  <script>
+    window.theme = {
+      routes: {
+        root: {{ routes.root_url | json }},
+        cart_url: {{ routes.cart_url | json }},
+        cart_add_url: {{ routes.cart_add_url | json }}
+      },
+      moneyFormat: {{ shop.money_format | json }}
+    };
+  </script>
+  <script src="{{ 'scroll-reveal.js' | asset_url }}" defer></script>
+  <script src="{{ 'cart.js' | asset_url }}" defer></script>
+</body>
+</html>

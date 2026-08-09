@@ -1,0 +1,63 @@
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h1 class="section-title">{{ 'cart.general.title' | t }}</h1>
+    </div>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="social-proof__empty">
+        <p>{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.root_url }}" class="btn btn--primary" style="margin-top: var(--space-md);">{{ 'cart.general.empty_link' | t }}</a>
+      </div>
+    {%- else -%}
+      <div class="cart-page__grid">
+        <div class="cart-page__lines" data-cart-items>
+          {%- for item in cart.items -%}
+            <div class="cart-line" data-line-key="{{ item.key }}">
+              <div class="cart-line__image">
+                {%- if item.image -%}
+                  <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="76" height="76" loading="lazy">
+                {%- endif -%}
+              </div>
+              <div class="cart-line__main">
+                <div class="cart-line__title">{{ item.product.title }}</div>
+                {%- unless item.variant.title == 'Default Title' -%}
+                  <div class="cart-line__variant">{{ item.variant.title }}</div>
+                {%- endunless -%}
+                <div class="cart-line__price">{{ item.final_price | money }}</div>
+                <div class="cart-line__qty-row">
+                  <div class="quantity-selector quantity-selector--sm">
+                    <button type="button" data-qty-decrease aria-label="{{ 'products.product.quantity.decrease' | t }}">&minus;</button>
+                    <input type="number" min="0" value="{{ item.quantity }}" data-qty-input aria-label="{{ 'products.product.quantity.label' | t }}">
+                    <button type="button" data-qty-increase aria-label="{{ 'products.product.quantity.increase' | t }}">&plus;</button>
+                  </div>
+                  <button type="button" class="cart-line__remove" data-line-remove>{{ 'cart.general.remove' | t }}</button>
+                </div>
+              </div>
+              <div class="cart-line__total">{{ item.final_line_price | money }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="cart-page__summary" data-cart-footer>
+          {%- if settings.cart_show_shipping_note and settings.cart_shipping_note != blank -%}
+            <p class="cart-drawer__note">{{ settings.cart_shipping_note }}</p>
+          {%- endif -%}
+          <div class="cart-drawer__subtotal-row">
+            <span>{{ 'cart.general.subtotal' | t }}</span>
+            <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+          </div>
+          <p class="cart-drawer__note">{{ 'cart.general.shipping_at_checkout' | t }}</p>
+          <a href="/checkout" class="btn btn--primary btn--block">{{ 'cart.general.checkout' | t }}</a>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart page",
+  "settings": []
+}
+{% endschema %}
