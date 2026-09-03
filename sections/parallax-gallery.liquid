@@ -1,0 +1,168 @@
+<section class="section parallax-gallery" id="{{ section.settings.anchor | default: 'gallery' }}">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-head center" data-reveal>
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}<p class="section-subtitle">{{ section.settings.subheading }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="parallax-gallery__grid">
+      {%- for block in section.blocks limit: 3 -%}
+        <div class="parallax-gallery__item" data-parallax-item {{ block.shopify_attributes }}>
+          <div class="parallax-gallery__media">
+            {%- if block.settings.image -%}
+              <img
+                data-parallax-img
+                src="{{ block.settings.image | image_url: width: 1200 }}"
+                alt="{{ block.settings.image.alt | default: block.settings.caption | escape }}"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+                loading="lazy"
+              >
+            {%- else -%}
+              {%- case forloop.index -%}
+                {%- when 1 -%}
+                  <img data-parallax-img src="{{ 'room-scene.svg' | asset_url }}" alt="{{ block.settings.caption | escape }}" width="1600" height="1000" loading="lazy">
+                {%- when 2 -%}
+                  <img data-parallax-img src="{{ 'feature-hero.png' | asset_url }}" alt="{{ block.settings.caption | escape }}" width="1774" height="887" loading="lazy">
+                {%- else -%}
+                  <img data-parallax-img src="{{ 'hero-astronaut.svg' | asset_url }}" alt="{{ block.settings.caption | escape }}" width="400" height="480" loading="lazy">
+              {%- endcase -%}
+            {%- endif -%}
+          </div>
+          {%- if block.settings.caption != blank -%}
+            <p class="parallax-gallery__caption">{{ block.settings.caption }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- if section.blocks.size > 0 -%}
+  {%- comment -%}
+    Loaded synchronously (no defer) so gsap-core.js, ScrollTrigger.js and the
+    init script below run in strict order. GSAP is only fetched on pages that
+    render this section.
+  {%- endcomment -%}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    (function () {
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var items = document.querySelectorAll('[data-parallax-item]:not([data-parallax-bound])');
+
+      if (!items.length || prefersReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      items.forEach(function (item) {
+        item.setAttribute('data-parallax-bound', 'true');
+        var img = item.querySelector('[data-parallax-img]');
+        if (!img) return;
+
+        /* Scale 0.7 -> 1.2, opacity 0 -> 1 over 600px of scroll, eased. */
+        gsap.fromTo(
+          img,
+          { scale: 0.7, opacity: 0 },
+          {
+            scale: 1.2,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top bottom',
+              end: '+=600',
+              scrub: 1
+            }
+          }
+        );
+
+        /* Depth parallax: image travels vertically at ~80% of scroll speed
+           (20% slower) while it crosses the viewport. */
+        gsap.fromTo(
+          img,
+          { yPercent: -10 },
+          {
+            yPercent: 10,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Parallax gallery",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section ID (for menu links)",
+      "default": "gallery"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE EXPERIENCE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Watch Your Room Transform"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Every scroll reveals another moment — from first glow to full galaxy."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Defaults to a bundled placeholder until you upload your own."
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "default": {
+    "blocks": [
+      { "type": "image", "settings": { "caption": "One Press, Instant Galaxy" } },
+      { "type": "image", "settings": { "caption": "Perfect for Movie Nights" } },
+      { "type": "image", "settings": { "caption": "Your New Bedtime Ritual" } }
+    ]
+  },
+  "presets": [
+    {
+      "name": "Parallax gallery"
+    }
+  ]
+}
+{% endschema %}

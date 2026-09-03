@@ -183,6 +183,26 @@
   .lifestyle__content { padding: var(--space-lg); }
 }
 
+/* ---- Parallax gallery (GSAP + ScrollTrigger) ---- */
+.parallax-gallery__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); margin-top: var(--space-2xl); }
+.parallax-gallery__item { display: flex; flex-direction: column; gap: var(--space-sm); }
+.parallax-gallery__media {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-lg);
+  border: 1px solid var(--border); background: var(--bg-elevated); box-shadow: var(--shadow-md);
+}
+.parallax-gallery__media img {
+  position: absolute; top: -15%; left: -15%; width: 130%; height: 130%; max-width: none; object-fit: cover;
+  transform-origin: center center; will-change: transform, opacity;
+}
+.parallax-gallery__caption { text-align: center; font-size: var(--fs-sm); color: var(--text-secondary); }
+
+@media (max-width: 860px) {
+  .parallax-gallery__grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parallax-gallery__media img { transform: none !important; opacity: 1 !important; }
+}
+
 /* ---- Feature showcase ---- */
 .features__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-lg); }
 .feature-item { padding: var(--space-lg); border-radius: var(--radius-lg); border: 1px solid var(--border); background: linear-gradient(180deg, rgb(var(--color-text) / 0.03), transparent); transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }

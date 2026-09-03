@@ -17,6 +17,9 @@
     "lifestyle": {
       "type": "lifestyle"
     },
+    "parallax-gallery": {
+      "type": "parallax-gallery"
+    },
     "feature-showcase": {
       "type": "feature-showcase"
     },
@@ -38,6 +41,7 @@
     "trust-bar",
     "benefits",
     "lifestyle",
+    "parallax-gallery",
     "feature-showcase",
     "social-proof",
     "faq",

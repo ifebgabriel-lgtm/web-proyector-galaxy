@@ -1,13 +1,23 @@
-<div class="announcement-bar">
-  <div class="container announcement-bar__track">
-    {%- for block in section.blocks -%}
-      <span class="announcement-bar__item" {{ block.shopify_attributes }}>
-        {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
-        {{ block.settings.text }}
-        {%- if block.settings.link != blank -%}</a>{%- endif -%}
-      </span>
-      {%- unless forloop.last -%}<span class="announcement-bar__dot" aria-hidden="true"></span>{%- endunless -%}
-    {%- endfor -%}
+{%- capture items -%}
+  {%- for block in section.blocks -%}
+    <span class="announcement-bar__item" {{ block.shopify_attributes }}>
+      {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+      {{ block.settings.text }}
+      {%- if block.settings.link != blank -%}</a>{%- endif -%}
+    </span>
+    {%- unless forloop.last -%}<span class="announcement-bar__dot" aria-hidden="true"></span>{%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="announcement-bar{% if section.settings.enable_marquee %} announcement-bar--marquee{% endif %}">
+  <div class="container announcement-bar__viewport">
+    <div class="announcement-bar__track" {% if section.settings.enable_marquee %}style="--marquee-duration: {{ section.settings.marquee_speed }}s;"{% endif %}>
+      {{ items }}
+      {%- if section.settings.enable_marquee -%}
+        <span class="announcement-bar__dot" aria-hidden="true"></span>
+        {{ items }}
+      {%- endif -%}
+    </div>
   </div>
 </div>
 
@@ -15,7 +25,25 @@
 {
   "name": "Announcement bar",
   "class": "shopify-section--announcement-bar",
-  "settings": [],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_marquee",
+      "label": "Scroll messages continuously",
+      "info": "Turns the bar into a moving ticker — good for drawing the eye to urgency or promo messages.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "label": "Scroll speed (seconds per loop)",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "default": 26,
+      "info": "Lower is faster."
+    }
+  ],
   "blocks": [
     {
       "type": "message",
@@ -39,7 +67,8 @@
   "default": {
     "blocks": [
       { "type": "message", "settings": { "text": "Free Shipping on All US Orders" } },
-      { "type": "message", "settings": { "text": "Estimated Delivery: 7–13 Days" } }
+      { "type": "message", "settings": { "text": "Estimated Delivery: 7–13 Days" } },
+      { "type": "message", "settings": { "text": "[ADD A LIMITED-TIME OFFER OR LIVE STOCK COUNT]" } }
     ]
   }
 }

@@ -40,6 +40,9 @@
         "product": "astronaut-starry-sky-projector"
       }
     },
+    "parallax-gallery": {
+      "type": "parallax-gallery"
+    },
     "social-proof": {
       "type": "social-proof",
       "blocks": {
@@ -62,6 +65,7 @@
     "featured-product",
     "feature-showcase",
     "lifestyle",
+    "parallax-gallery",
     "social-proof",
     "final-cta"
   ]
